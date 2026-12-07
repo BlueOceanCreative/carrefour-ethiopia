@@ -1,0 +1,25 @@
+{
+  "siteName": "Carrefour Ethiopia",
+  "defaultLanguage": "en",
+  "timezone": "Africa/Addis_Ababa",
+  "partnership": {
+    "en": "Queens Supermarket PLC under MIDROC Investment Group",
+    "am": "Queens Supermarket PLC በMIDROC Investment Group ሥር"
+  },
+  "customerService": {
+    "phone": null,
+    "email": null,
+    "address": null
+  },
+  "social": {
+    "facebook": null,
+    "instagram": null,
+    "tiktok": null,
+    "youtube": null,
+    "linkedin": null
+  },
+  "legal": {
+    "privacyApproved": false,
+    "termsApproved": false
+  }
+}

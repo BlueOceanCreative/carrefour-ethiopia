@@ -1,0 +1,53 @@
+---
+import "@/styles/global.css";
+import { isStaging } from "@/lib/utils";
+import { swapLocale, type Locale } from "@/lib/i18n";
+
+interface Props {
+  lang: Locale;
+  title: string;
+  description: string;
+  path: string;
+  noindex?: boolean;
+  jsonLd?: unknown;
+}
+
+const { lang, title, description, path, noindex = false, jsonLd } = Astro.props;
+const site = Astro.site ?? new URL("https://carrefour.blueoceancreatives.com");
+const canonical = new URL(path, site);
+const staging = isStaging();
+const robots = staging || noindex ? "noindex, nofollow" : "index, follow";
+const image = new URL("/og.jpg", site);
+const enPath = swapLocale(path, "en");
+const amPath = swapLocale(path, "am");
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonical.href} />
+    <link rel="alternate" hreflang="en" href={new URL(enPath, site).href} />
+    <link rel="alternate" hreflang="am" href={new URL(amPath, site).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(enPath, site).href} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Carrefour Ethiopia" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={image.href} />
+    <meta property="og:locale" content={lang === "am" ? "am_ET" : "en_ET"} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {jsonLd ? <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} /> : null}
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

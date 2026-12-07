@@ -1,0 +1,90 @@
+---
+import { Picture } from "astro:assets";
+import Breadcrumbs from "@/components/shared/Breadcrumbs.astro";
+import PageLayout from "@/layouts/PageLayout.astro";
+import { getDict, isLocale, localePath } from "@/lib/i18n";
+import signing from "@/assets/photos/signing-exchange.jpg";
+import table from "@/assets/photos/signing-table.jpg";
+import speakers from "@/assets/photos/partnership-speakers.jpg";
+import exterior from "@/assets/photos/reference-exterior.jpg";
+
+export function getStaticPaths() {
+  return [{ params: { lang: "en" } }, { params: { lang: "am" } }];
+}
+
+const lang = Astro.params.lang;
+if (!isLocale(lang)) throw new Error("Unsupported locale");
+const t = getDict(lang);
+---
+
+<PageLayout lang={lang} title={`${t.meta.aboutTitle} | ${t.meta.siteName}`} description={t.meta.aboutDescription} path={localePath(lang, "/about/")}>
+  <section class="site-container pb-8 pt-10">
+    <Breadcrumbs lang={lang} items={[{ label: t.nav.about }]} />
+    <p class="eyebrow mt-8">{t.about.eyebrow}</p>
+    <h1 class="page-heading mt-3 max-w-4xl">{t.about.title}</h1>
+    <p class="mt-5 max-w-2xl text-lg text-brand-body">{t.about.intro}</p>
+  </section>
+
+  <section id="story" class="section-spacing">
+    <div class="site-container grid items-center gap-10 lg:grid-cols-2">
+      <div>
+        <h2 class="section-heading">{t.about.storyTitle}</h2>
+        <p class="mt-5 text-lg text-brand-body">{t.about.story}</p>
+      </div>
+      <figure>
+        <Picture src={speakers} formats={["avif", "webp"]} widths={[640, 960, 1200]} sizes="(min-width: 1024px) 46vw, 100vw" alt={t.hero.speakersCaption} class="aspect-[4/3] w-full object-cover" />
+        <figcaption class="mt-3 text-sm text-brand-muted">{t.hero.speakersCaption}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="partnership" class="section-spacing bg-brand-surface">
+    <div class="site-container">
+      <h2 class="section-heading">{t.about.partnershipTitle}</h2>
+      <p class="mt-5 max-w-3xl text-lg text-brand-body">{t.about.partnership}</p>
+      <div class="mt-10 grid gap-4 md:grid-cols-2">
+        <figure>
+          <Picture src={signing} formats={["avif", "webp"]} widths={[640, 960]} sizes="(min-width: 768px) 50vw, 100vw" alt={t.hero.signingCaption} class="aspect-[4/3] w-full object-cover" />
+        </figure>
+        <figure>
+          <Picture src={table} formats={["avif", "webp"]} widths={[640, 960]} sizes="(min-width: 768px) 50vw, 100vw" alt={t.hero.signingCaption} class="aspect-[4/3] w-full object-cover" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-spacing">
+    <div class="site-container grid items-center gap-10 lg:grid-cols-2">
+      <figure class="lg:order-2">
+        <Picture src={exterior} formats={["avif", "webp"]} widths={[640, 960, 1400]} sizes="(min-width: 1024px) 46vw, 100vw" alt={t.about.formatCaption} class="aspect-[16/10] w-full object-cover" />
+        <figcaption class="mt-3 text-sm text-brand-muted">{t.about.formatCaption}</figcaption>
+      </figure>
+      <div>
+        <h2 class="section-heading">{t.about.formatTitle}</h2>
+        <p class="mt-5 text-lg text-brand-body">{t.about.formatCaption}</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="commitments" class="border-t border-brand-border">
+    <div class="site-container py-16">
+      <h2 class="section-heading">{t.about.commitmentsTitle}</h2>
+      <ol class="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        {t.commitments.items.map((item) => (
+          <li class="border-t-2 border-brand-blue pt-4">
+            <h3 class="text-xl font-semibold">{item.title}</h3>
+            <p class="mt-2 text-brand-body">{item.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="bg-brand-soft">
+    <div class="site-container py-16">
+      <h2 class="section-heading">{t.about.networkTitle}</h2>
+      <p class="mt-5 max-w-3xl text-lg text-brand-body">{t.about.network}</p>
+      <a class="btn btn-primary mt-8" href={localePath(lang, "/stores/")}>{t.about.findStore}</a>
+    </div>
+  </section>
+</PageLayout>

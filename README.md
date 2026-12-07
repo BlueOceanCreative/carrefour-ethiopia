@@ -1,43 +1,39 @@
-# Astro Starter Kit: Minimal
+# Carrefour Ethiopia
 
-```sh
-npm create astro@latest -- --template minimal
+Bilingual marketing website for Carrefour Ethiopia, built by Blue Ocean Creatives.
+
+Astro, TypeScript, Tailwind CSS v4, and small React islands. There is no shop, account system, or database.
+
+## Commands
+
+```bash
+npm ci
+npm run validate:content
+npm run dev
+npm run build
+npm run preview
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+English lives at `/en/` and Amharic at `/am/`. The language switch keeps the current page.
 
-## 🚀 Project Structure
+Homepage concepts for management review:
 
-Inside of your Astro project, you'll see the following folders and files:
+- `/en/concepts/corporate/`
+- `/en/concepts/lifestyle/`
+- `/en/concepts/minimal/`
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+The public homepage uses the lifestyle direction. Concept routes are `noindex`.
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Content
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Store, offer, category, and site data are JSON files in `src/data`. UI copy is in `src/i18n`. Offers without a current validity window stay hidden. Prices are not rendered.
 
-Any static assets, like images, can be placed in the `public/` directory.
+News, announcement, and job listing pages are intentionally absent until approved content exists.
 
-## 🧞 Commands
+## Contact form
 
-All commands are run from the root of the project, from a terminal:
+The browser posts to `PUBLIC_CONTACT_ENDPOINT` (default `/api/submit.php`). The PHP handler is in `server/contact` and must be deployed beside the static site, not deleted when `dist/` is uploaded. Copy `config.example.php` to `config.php` outside git and install PHPMailer with Composer in that folder.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## Staging
 
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+`PUBLIC_STAGING` defaults to staging. Staging sends `noindex` and does not emit a sitemap. Set `PUBLIC_STAGING=false` only for an approved production release.

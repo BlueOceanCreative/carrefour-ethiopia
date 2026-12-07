@@ -1,0 +1,37 @@
+---
+import HomePage from "@/components/home/HomePage.astro";
+import PageLayout from "@/layouts/PageLayout.astro";
+import { loadSite } from "@/lib/content";
+import { getDict, isLocale, localePath, type Locale } from "@/lib/i18n";
+
+export function getStaticPaths() {
+  return [{ params: { lang: "en" } }, { params: { lang: "am" } }];
+}
+
+const lang = Astro.params.lang;
+if (!isLocale(lang)) throw new Error("Unsupported locale");
+const t = getDict(lang);
+const site = loadSite();
+const path = localePath(lang);
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      name: site.siteName,
+      url: new URL(path, Astro.site).href,
+      description: t.meta.homeDescription,
+    },
+    {
+      "@type": "WebSite",
+      name: site.siteName,
+      url: new URL(path, Astro.site).href,
+      inLanguage: ["en", "am"],
+    },
+  ],
+};
+---
+
+<PageLayout lang={lang as Locale} title={t.meta.homeTitle} description={t.meta.homeDescription} path={path} jsonLd={jsonLd}>
+  <HomePage lang={lang} />
+</PageLayout>

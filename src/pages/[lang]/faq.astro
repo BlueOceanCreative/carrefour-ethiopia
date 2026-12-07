@@ -1,0 +1,36 @@
+---
+import Breadcrumbs from "@/components/shared/Breadcrumbs.astro";
+import PageLayout from "@/layouts/PageLayout.astro";
+import { getDict, isLocale, localePath } from "@/lib/i18n";
+
+export function getStaticPaths() {
+  return [{ params: { lang: "en" } }, { params: { lang: "am" } }];
+}
+
+const lang = Astro.params.lang;
+if (!isLocale(lang)) throw new Error("Unsupported locale");
+const t = getDict(lang);
+---
+
+<PageLayout lang={lang} title={`${t.meta.faqTitle} | ${t.meta.siteName}`} description={t.meta.faqDescription} path={localePath(lang, "/faq/")}>
+  <section class="site-container max-w-4xl pb-20 pt-10">
+    <Breadcrumbs lang={lang} items={[{ label: t.nav.faq }]} />
+    <h1 class="page-heading mt-8">{t.faq.title}</h1>
+    <p class="mt-4 text-lg text-brand-body">{t.faq.intro}</p>
+    <div class="mt-10 border-t border-brand-border">
+      {t.faq.items.map((item) => (
+        <details class="border-b border-brand-border">
+          <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-lg font-semibold">
+            {item.q}
+            <span aria-hidden="true" class="text-brand-blue">+</span>
+          </summary>
+          <div class="acc-panel">
+            <div>
+              <p class="pb-5 text-brand-body">{item.a}</p>
+            </div>
+          </div>
+        </details>
+      ))}
+    </div>
+  </section>
+</PageLayout>

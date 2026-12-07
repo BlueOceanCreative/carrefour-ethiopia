@@ -1,0 +1,59 @@
+{
+  "notes": "Optimized copies live in the website. Originals remain in the local Downloads folder and are not committed as production claims.",
+  "assets": [
+    {
+      "file": "public/brand/logo-color.png",
+      "source": "carrefour-logo-white.jfif",
+      "use": "Header and footer logo",
+      "status": "Supplied for this build. Official SVG still required."
+    },
+    {
+      "file": "public/brand/symbol.png",
+      "source": "carrefour-symbol.jfif",
+      "use": "Favicon source",
+      "status": "Supplied"
+    },
+    {
+      "file": "public/brand/midroc.png",
+      "source": "midroc-logo.jfif",
+      "use": "Kept as a brand file. Not redrawn.",
+      "status": "Supplied"
+    },
+    {
+      "file": "public/brand/partnership-lockup.png",
+      "source": "Partnership announcement graphic.jfif",
+      "use": "Homepage partnership lockup",
+      "status": "Supplied"
+    },
+    {
+      "file": "src/assets/photos/signing-exchange.jpg",
+      "source": "Carrefour × MIDROC franchise agreement signing ceremony.jfif",
+      "use": "Partnership photography",
+      "status": "Ethiopia partnership event"
+    },
+    {
+      "file": "src/assets/photos/signing-table.jpg",
+      "source": "Official signing event.jfif",
+      "use": "Partnership photography",
+      "status": "Ethiopia partnership event"
+    },
+    {
+      "file": "src/assets/photos/partnership-speakers.jpg",
+      "source": "Partnership event photographs.jfif",
+      "use": "Partnership photography",
+      "status": "Ethiopia partnership event"
+    },
+    {
+      "file": "src/assets/photos/reference-interior.jpg",
+      "source": "carrefour.jfif",
+      "use": "Hero retail format. Caption states it is not an Ethiopian branch.",
+      "status": "International reference"
+    },
+    {
+      "file": "src/assets/photos/reference-exterior.jpg",
+      "source": "carrefour-gate.jfif",
+      "use": "About page store-format reference. Caption states it is not an Ethiopian branch.",
+      "status": "International reference"
+    }
+  ]
+}

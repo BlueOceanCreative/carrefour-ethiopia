@@ -1,0 +1,95 @@
+---
+import { DesktopNav } from "./DesktopNav";
+import { MobileMenu } from "./MobileMenu";
+import { getDict, localePath, swapLocale, type Locale } from "@/lib/i18n";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = getDict(lang);
+const pathname = Astro.url.pathname;
+const items = [
+  { href: localePath(lang), label: t.nav.home },
+  { href: localePath(lang, "/stores/"), label: t.nav.stores },
+  { href: localePath(lang, "/offers/"), label: t.nav.offers },
+  {
+    href: localePath(lang, "/about/"),
+    label: t.nav.about,
+    children: [
+      { href: localePath(lang, "/about/#story"), label: t.nav.ourStory },
+      { href: localePath(lang, "/about/#partnership"), label: t.nav.partnership },
+      { href: localePath(lang, "/about/#commitments"), label: t.nav.commitments },
+    ],
+  },
+  { href: localePath(lang, "/suppliers/"), label: t.nav.suppliers },
+  { href: localePath(lang, "/careers/"), label: t.nav.careers },
+  { href: localePath(lang, "/contact/"), label: t.nav.contact },
+];
+---
+
+<header data-header class="sticky top-0 z-40 border-b border-brand-border bg-white">
+  <div data-utility class="bg-brand-blue text-white">
+    <div class="site-container flex h-9 items-center justify-between gap-4 text-sm">
+      <p>{t.welcome}</p>
+      <div class="flex items-center gap-2 font-semibold" aria-label={t.a11y.language}>
+        {lang === "en" ? (
+          <span aria-current="true">EN</span>
+        ) : (
+          <a class="underline-offset-2 hover:underline" href={swapLocale(pathname, "en")} hrefLang="en">EN</a>
+        )}
+        <span aria-hidden="true">/</span>
+        {lang === "am" ? (
+          <span lang="am" aria-current="true">አማ</span>
+        ) : (
+          <a class="underline-offset-2 hover:underline" href={swapLocale(pathname, "am")} hrefLang="am" lang="am">አማ</a>
+        )}
+      </div>
+    </div>
+  </div>
+  <div data-main class="site-container flex h-24 items-center gap-4">
+    <a href={localePath(lang)} class="shrink-0">
+      <img src="/brand/logo-color.png" alt={t.a11y.logo} width="148" height="76" class="h-[72px] w-auto" />
+    </a>
+    <div class="ml-auto flex items-center gap-3">
+      <DesktopNav client:load items={items} pathname={pathname} />
+      <a class="btn btn-primary hidden sm:inline-flex" href={localePath(lang, "/stores/")}>{t.nav.findStore}</a>
+      <MobileMenu
+        client:load
+        items={items}
+        pathname={pathname}
+        openLabel={t.a11y.openMenu}
+        closeLabel={t.a11y.closeMenu}
+        findStoreHref={localePath(lang, "/stores/")}
+        findStoreLabel={t.nav.findStore}
+        languageLabel={t.a11y.language}
+        enHref={swapLocale(pathname, "en")}
+        amHref={swapLocale(pathname, "am")}
+        enLabel={t.language.en}
+        amLabel={t.language.am}
+        currentLang={lang}
+      />
+    </div>
+  </div>
+</header>
+<script>
+  const header = document.querySelector("[data-header]");
+  const onScroll = () => {
+    if (!header) return;
+    header.toggleAttribute("data-compact", window.scrollY > 48);
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+</script>
+<style>
+  [data-header][data-compact] [data-utility] {
+    display: none;
+  }
+  [data-header][data-compact] [data-main] {
+    height: 4.5rem;
+  }
+  [data-header][data-compact] [data-main] img {
+    height: 52px;
+  }
+</style>

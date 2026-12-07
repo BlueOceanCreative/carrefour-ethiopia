@@ -16,6 +16,8 @@ pnpm-debug.log*
 # environment variables
 .env
 .env.production
+server/contact/config.php
+server/contact/vendor/
 
 # macOS-specific files
 .DS_Store

@@ -1,0 +1,116 @@
+---
+import { getDict, localePath, swapLocale, type Locale } from "@/lib/i18n";
+import { loadSite } from "@/lib/content";
+import { isStaging } from "@/lib/utils";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = getDict(lang);
+const site = loadSite();
+const pathname = Astro.url.pathname;
+const socials = Object.entries(site.social).filter((entry) => Boolean(entry[1])) as [string, string][];
+const groups = [
+  {
+    title: t.footer.discover,
+    links: [
+      [t.nav.home, localePath(lang)],
+      [t.nav.stores, localePath(lang, "/stores/")],
+      [t.nav.offers, localePath(lang, "/offers/")],
+      [t.nav.about, localePath(lang, "/about/")],
+    ],
+  },
+  {
+    title: t.footer.company,
+    links: [
+      [t.nav.ourStory, localePath(lang, "/about/#story")],
+      [t.nav.partnership, localePath(lang, "/about/#partnership")],
+      [t.nav.commitments, localePath(lang, "/about/#commitments")],
+    ],
+  },
+  {
+    title: t.footer.opportunities,
+    links: [
+      [t.nav.suppliers, localePath(lang, "/suppliers/")],
+      [t.nav.careers, localePath(lang, "/careers/")],
+    ],
+  },
+  {
+    title: t.footer.support,
+    links: [
+      [t.nav.contact, localePath(lang, "/contact/")],
+      [t.nav.faq, localePath(lang, "/faq/")],
+      [t.footer.privacy, localePath(lang, "/privacy/")],
+      [t.footer.terms, localePath(lang, "/terms/")],
+      ...(isStaging() ? [[t.nav.concepts, localePath(lang, "/concepts/")]] : []),
+    ],
+  },
+] as const;
+---
+
+<footer class="on-blue bg-brand-deep text-white">
+  <div class="site-container section-spacing">
+    <div class="grid gap-10 lg:grid-cols-[1.2fr_2fr] lg:gap-16">
+      <div>
+        <div class="inline-flex bg-white px-4 py-3">
+          <img src="/brand/logo-color.png" alt={t.a11y.logo} width="170" height="88" class="h-16 w-auto" />
+        </div>
+        <p class="mt-6 max-w-sm text-white/85">{t.footer.tagline}</p>
+        <p class="mt-4 max-w-sm text-sm text-white/70">{t.footer.partnership}</p>
+        {socials.length > 0 ? (
+          <ul class="mt-5 flex flex-wrap gap-3 text-sm">
+            {socials.map(([name, href]) => (
+              <li><a class="underline-offset-2 hover:underline" href={href}>{name}</a></li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
+      <div class="hidden gap-8 sm:grid sm:grid-cols-2 lg:grid-cols-4">
+        {groups.map((group) => (
+          <div>
+            <h2 class="text-sm font-semibold uppercase tracking-wide text-white/70">{group.title}</h2>
+            <ul class="mt-4 space-y-2">
+              {group.links.map(([label, href]) => (
+                <li><a class="inline-flex min-h-8 items-center hover:underline" href={href}>{label}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div class="sm:hidden">
+        {groups.map((group) => (
+          <details class="footer-acc border-b border-white/15">
+            <summary class="text-base font-semibold">
+              {group.title}
+              <span aria-hidden="true">+</span>
+            </summary>
+            <div class="acc-panel">
+              <div>
+                <ul class="space-y-1 pb-4">
+                  {group.links.map(([label, href]) => (
+                    <li><a class="inline-flex min-h-11 items-center" href={href}>{label}</a></li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+    <div class="mt-12 flex flex-col gap-4 border-t border-white/15 pt-6 text-sm text-white/75 sm:flex-row sm:items-center sm:justify-between">
+      <p>{t.footer.rights}</p>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href={localePath(lang, "/privacy/")}>{t.footer.privacy}</a>
+        <a href={localePath(lang, "/terms/")}>{t.footer.terms}</a>
+        <span aria-label={t.a11y.language}>
+          <a href={swapLocale(pathname, "en")} hrefLang="en">EN</a>
+          <span aria-hidden="true"> · </span>
+          <a href={swapLocale(pathname, "am")} hrefLang="am" lang="am">አማ</a>
+        </span>
+      </div>
+    </div>
+    <p class="mt-4 text-sm text-white/60">{t.footer.credit}</p>
+  </div>
+</footer>

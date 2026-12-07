@@ -1,0 +1,42 @@
+---
+description: Carrefour Ethiopia website development rules
+alwaysApply: true
+---
+
+# Project
+
+Build a premium bilingual Carrefour Ethiopia marketing website for Blue Ocean Creatives.
+
+# Technology
+
+- Astro static output in `src/`, build directory `dist/`.
+- TypeScript strict mode.
+- Tailwind CSS v4.
+- shadcn-style React islands only for real interaction: menu, carousels, store finder, contact form.
+- Lucide icons.
+- Leaflet only on store pages.
+- No Next.js, database, accounts, cart, checkout, CMS, or admin dashboard.
+- No document uploads unless explicitly approved.
+
+# Brand
+
+- Temporary colors live in `src/styles/global.css`.
+- Use the supplied logo files in `public/brand`. Do not redraw the logo.
+- Do not present international store photographs as Ethiopian branches.
+- Signing photographs may be used for the MIDROC partnership.
+- English uses Inter. Amharic uses Noto Sans Ethiopic. Keep the Latin spelling Carrefour.
+
+# Content
+
+- English and Amharic. Language switch keeps the same page.
+- Do not invent addresses, hours, phones, prices, opening dates, or social links.
+- Null or draft values stay unpublished.
+- Do not show offer prices until an approved offer list exists.
+- News, announcements, and job listing pages stay out until there is approved content.
+- Offers expire in Africa/Addis_Ababa at build time and in the browser.
+- Legal pages stay marked as drafts until `site.json` says they are approved.
+
+# Contact
+
+- PHP endpoint in `server/contact`. Secrets stay outside the Astro bundle.
+- Verify Turnstile on the server. Never show success unless SMTP accepts the message.

@@ -1,0 +1,24 @@
+---
+import HomePage from "@/components/home/HomePage.astro";
+import PageLayout from "@/layouts/PageLayout.astro";
+import { getDict, isLocale, localePath, type Locale } from "@/lib/i18n";
+
+export function getStaticPaths() {
+  const langs: Locale[] = ["en", "am"];
+  const slugs = ["corporate", "lifestyle", "minimal"];
+  return langs.flatMap((lang) => slugs.map((slug) => ({ params: { lang, slug } })));
+}
+
+const lang = Astro.params.lang;
+const slug = Astro.params.slug;
+if (!isLocale(lang) || (slug !== "corporate" && slug !== "lifestyle" && slug !== "minimal")) {
+  throw new Error("Unsupported concept");
+}
+const variant = slug as "corporate" | "lifestyle" | "minimal";
+const t = getDict(lang);
+const concept = t.concepts.items.find((item) => item.slug === slug);
+---
+
+<PageLayout lang={lang} title={`${concept?.name ?? t.meta.conceptsTitle} | ${t.meta.siteName}`} description={t.meta.conceptsDescription} path={localePath(lang, `/concepts/${slug}/`)} noindex={true}>
+  <HomePage lang={lang} variant={variant} banner={t.concepts.banner} />
+</PageLayout>

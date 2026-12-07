@@ -1,0 +1,39 @@
+---
+import { getDict, localePath, type Locale } from "@/lib/i18n";
+
+interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  lang: Locale;
+  items: Crumb[];
+}
+
+const { lang, items } = Astro.props;
+const t = getDict(lang);
+const trail = [{ label: t.crumbs.home, href: localePath(lang) }, ...items];
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: trail.map((item, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: item.label,
+    ...(item.href ? { item: new URL(item.href, Astro.site).href } : {}),
+  })),
+};
+---
+
+<nav aria-label={t.a11y.breadcrumb} class="text-sm text-brand-muted">
+  <ol class="flex flex-wrap items-center gap-2">
+    {trail.map((item, index) => (
+      <li class="flex items-center gap-2">
+        {index > 0 ? <span aria-hidden="true">/</span> : null}
+        {item.href && index < trail.length - 1 ? <a class="hover:text-brand-blue" href={item.href}>{item.label}</a> : <span aria-current="page">{item.label}</span>}
+      </li>
+    ))}
+  </ol>
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

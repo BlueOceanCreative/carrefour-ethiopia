@@ -1,0 +1,53 @@
+[
+  {
+    "id": "piazza-arada-mall",
+    "slug": "piazza-arada-mall",
+    "name": { "en": "Piazza Arada Mall", "am": "ፒያሳ አራዳ ሞል" },
+    "city": { "en": "Addis Ababa", "am": "አዲስ አበባ" },
+    "citySlug": "addis-ababa",
+    "status": "coming_soon",
+    "published": true,
+    "address": null,
+    "phone": null,
+    "latitude": null,
+    "longitude": null,
+    "openingDate": null,
+    "openingHours": null,
+    "services": [],
+    "images": []
+  },
+  {
+    "id": "millennium-hall-bole",
+    "slug": "millennium-hall-bole",
+    "name": { "en": "Millennium Hall – Bole", "am": "ሚሌኒየም አዳራሽ – ቦሌ" },
+    "city": { "en": "Addis Ababa", "am": "አዲስ አበባ" },
+    "citySlug": "addis-ababa",
+    "status": "coming_soon",
+    "published": true,
+    "address": null,
+    "phone": null,
+    "latitude": null,
+    "longitude": null,
+    "openingDate": null,
+    "openingHours": null,
+    "services": [],
+    "images": []
+  },
+  {
+    "id": "mohammedia-village-sarbet",
+    "slug": "mohammedia-village-sarbet",
+    "name": { "en": "Mohammedia Village – Sarbet", "am": "መሐመዲያ ቪሌጅ – ሳር ቤት" },
+    "city": { "en": "Addis Ababa", "am": "አዲስ አበባ" },
+    "citySlug": "addis-ababa",
+    "status": "coming_soon",
+    "published": true,
+    "address": null,
+    "phone": null,
+    "latitude": null,
+    "longitude": null,
+    "openingDate": null,
+    "openingHours": null,
+    "services": [],
+    "images": []
+  }
+]

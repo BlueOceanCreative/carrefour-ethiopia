@@ -1,0 +1,50 @@
+[
+  {
+    "id": "produce",
+    "name": { "en": "Fruits & Vegetables", "am": "ፍራፍሬ እና አትክልት" },
+    "summary": {
+      "en": "Fresh fruit and vegetables.",
+      "am": "ትኩስ ፍራፍሬ እና አትክልት።"
+    }
+  },
+  {
+    "id": "bakery",
+    "name": { "en": "Bakery", "am": "የዳቦ ሱቅ" },
+    "summary": {
+      "en": "Bread and baked goods.",
+      "am": "ዳቦ እና የተጋገሩ ምርቶች።"
+    }
+  },
+  {
+    "id": "dairy",
+    "name": { "en": "Dairy & Eggs", "am": "የወተት ተዋጽኦ እና እንቁላል" },
+    "summary": {
+      "en": "Milk, dairy and eggs.",
+      "am": "ወተት፣ የወተት ተዋጽኦ እና እንቁላል።"
+    }
+  },
+  {
+    "id": "meat",
+    "name": { "en": "Meat & Poultry", "am": "ስጋ እና የዶሮ ምርት" },
+    "summary": {
+      "en": "Meat and poultry.",
+      "am": "ስጋ እና የዶሮ ምርት።"
+    }
+  },
+  {
+    "id": "grocery",
+    "name": { "en": "Grocery Essentials", "am": "የዕለት ተዕለት ግሮሰሪ" },
+    "summary": {
+      "en": "Everyday grocery essentials.",
+      "am": "የዕለት ተዕለት የግሮሰሪ ፍላጎቶች።"
+    }
+  },
+  {
+    "id": "household",
+    "name": { "en": "Household & Personal Care", "am": "የቤት እና የግል እንክብካቤ" },
+    "summary": {
+      "en": "Home and personal care.",
+      "am": "የቤት እና የግል እንክብካቤ።"
+    }
+  }
+]

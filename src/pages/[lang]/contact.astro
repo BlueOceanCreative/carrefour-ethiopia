@@ -1,0 +1,63 @@
+---
+import Breadcrumbs from "@/components/shared/Breadcrumbs.astro";
+import { ContactForm } from "@/components/forms/ContactForm";
+import PageLayout from "@/layouts/PageLayout.astro";
+import { loadSite, publishedStores } from "@/lib/content";
+import { getDict, isLocale, localePath } from "@/lib/i18n";
+
+export function getStaticPaths() {
+  return [{ params: { lang: "en" } }, { params: { lang: "am" } }];
+}
+
+const lang = Astro.params.lang;
+if (!isLocale(lang)) throw new Error("Unsupported locale");
+const t = getDict(lang);
+const site = loadSite();
+const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || "/api/submit.php";
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "";
+---
+
+<PageLayout lang={lang} title={`${t.meta.contactTitle} | ${t.meta.siteName}`} description={t.meta.contactDescription} path={localePath(lang, "/contact/")}>
+  <section class="site-container grid gap-12 pb-16 pt-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+    <div>
+      <Breadcrumbs lang={lang} items={[{ label: t.nav.contact }]} />
+      <p class="eyebrow mt-8">{t.contact.eyebrow}</p>
+      <h1 class="page-heading mt-3">{t.contact.title}</h1>
+      <p class="mt-5 text-lg text-brand-body">{t.contact.intro}</p>
+      <dl class="mt-8 space-y-4 text-sm">
+        {site.customerService.phone ? (
+          <div>
+            <dt class="font-semibold">{t.storeDetail.phone}</dt>
+            <dd><a class="text-brand-blue" href={`tel:${site.customerService.phone}`}>{site.customerService.phone}</a></dd>
+          </div>
+        ) : null}
+        {site.customerService.email ? (
+          <div>
+            <dt class="font-semibold">{t.contact.email}</dt>
+            <dd><a class="text-brand-blue" href={`mailto:${site.customerService.email}`}>{site.customerService.email}</a></dd>
+          </div>
+        ) : null}
+        {site.customerService.address ? (
+          <div>
+            <dt class="font-semibold">{t.storeDetail.address}</dt>
+            <dd>{site.customerService.address[lang]}</dd>
+          </div>
+        ) : null}
+      </dl>
+      <p class="mt-8 text-sm">
+        <a class="font-semibold text-brand-blue" href={localePath(lang, "/faq/")}>{t.nav.faq}</a>
+      </p>
+    </div>
+    <div class="border border-brand-border p-5 sm:p-8">
+      <ContactForm
+        client:visible
+        lang={lang}
+        copy={t.contact}
+        privacyHref={localePath(lang, "/privacy/")}
+        stores={publishedStores()}
+        endpoint={endpoint}
+        siteKey={siteKey}
+      />
+    </div>
+  </section>
+</PageLayout>

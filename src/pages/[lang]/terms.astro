@@ -1,0 +1,30 @@
+---
+import Breadcrumbs from "@/components/shared/Breadcrumbs.astro";
+import PageLayout from "@/layouts/PageLayout.astro";
+import { loadSite } from "@/lib/content";
+import { getDict, isLocale, localePath } from "@/lib/i18n";
+
+export function getStaticPaths() {
+  return [{ params: { lang: "en" } }, { params: { lang: "am" } }];
+}
+
+const lang = Astro.params.lang;
+if (!isLocale(lang)) throw new Error("Unsupported locale");
+const t = getDict(lang);
+const approved = loadSite().legal.termsApproved;
+---
+
+<PageLayout lang={lang} title={`${t.meta.termsTitle} | ${t.meta.siteName}`} description={t.meta.termsDescription} path={localePath(lang, "/terms/")} noindex={!approved}>
+  <article class="site-container prose-legal pb-20 pt-10">
+    <Breadcrumbs lang={lang} items={[{ label: t.footer.terms }]} />
+    <h1 class="page-heading mt-8">{t.meta.termsTitle}</h1>
+    <p class="mt-4 text-sm text-brand-muted">{t.legal.updated}: {t.legal.updatedValue}</p>
+    {approved ? null : <p class="mt-6 border border-brand-red/30 bg-red-50 px-4 py-3 text-sm text-brand-ink">{t.legal.draft}</p>}
+    {t.terms.sections.map((section) => (
+      <section>
+        <h2>{section.h}</h2>
+        <p>{section.p}</p>
+      </section>
+    ))}
+  </article>
+</PageLayout>

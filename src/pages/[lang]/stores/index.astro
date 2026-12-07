@@ -1,0 +1,40 @@
+---
+import Breadcrumbs from "@/components/shared/Breadcrumbs.astro";
+import { StoreFinder } from "@/components/stores/StoreFinder";
+import PageLayout from "@/layouts/PageLayout.astro";
+import { publishedStores } from "@/lib/content";
+import { getDict, isLocale, localePath } from "@/lib/i18n";
+
+export function getStaticPaths() {
+  return [{ params: { lang: "en" } }, { params: { lang: "am" } }];
+}
+
+const lang = Astro.params.lang;
+if (!isLocale(lang)) throw new Error("Unsupported locale");
+const t = getDict(lang);
+const stores = publishedStores();
+---
+
+<PageLayout lang={lang} title={`${t.meta.storesTitle} | ${t.meta.siteName}`} description={t.meta.storesDescription} path={localePath(lang, "/stores/")}>
+  <section class="site-container pb-16 pt-10">
+    <Breadcrumbs lang={lang} items={[{ label: t.nav.stores }]} />
+    <p class="eyebrow mt-8">{t.storesPage.eyebrow}</p>
+    <h1 class="page-heading mt-3 max-w-3xl">{t.storesPage.title}</h1>
+    <p class="mt-4 max-w-2xl text-lg text-brand-body">{t.storesPage.intro}</p>
+    <div class="mt-10">
+      <StoreFinder
+        client:visible
+        stores={stores}
+        lang={lang}
+        initialCity="all"
+        copy={{
+          ...t.storesPage,
+          pending: t.storesSection.pending,
+          proposed: t.storesSection.proposed,
+          hoursUnknown: t.storesSection.hoursUnknown,
+          statusLabels: t.status,
+        }}
+      />
+    </div>
+  </section>
+</PageLayout>
