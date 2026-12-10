@@ -9,7 +9,15 @@
   "customerService": {
     "phone": null,
     "email": null,
-    "address": null
+    "company": {
+      "en": "Queens Supermarket PLC",
+      "am": "ኩዊንስ ሱፐርማርኬት ኃ/የተ/የግ/ማ"
+    },
+    "address": {
+      "en": "Lideta Sub City, Woreda 08, Addis Ababa, Ethiopia",
+      "am": "ልደታ ክፍለ ከተማ፣ ወረዳ 08፣ አዲስ አበባ፣ ኢትዮጵያ"
+    },
+    "tin": "0013994244"
   },
   "social": {
     "facebook": null,

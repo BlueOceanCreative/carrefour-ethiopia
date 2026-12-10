@@ -45,26 +45,49 @@ if (is_file($configFile)) {
     }
 }
 
-$secret = $fileConfig['turnstile_secret'] ?? (getenv('TURNSTILE_SECRET_KEY') ?: '');
-$smtpHost = $fileConfig['smtp_host'] ?? (getenv('SMTP_HOST') ?: '');
-$smtpPort = (int) ($fileConfig['smtp_port'] ?? (getenv('SMTP_PORT') ?: 587));
-$smtpUser = $fileConfig['smtp_username'] ?? (getenv('SMTP_USERNAME') ?: '');
-$smtpPass = $fileConfig['smtp_password'] ?? (getenv('SMTP_PASSWORD') ?: '');
-$fromEmail = $fileConfig['from_email'] ?? (getenv('SMTP_FROM_EMAIL') ?: '');
-$fromName = $fileConfig['from_name'] ?? (getenv('SMTP_FROM_NAME') ?: 'Carrefour Ethiopia');
-
-$recipients = [
-    'general' => getenv('CONTACT_RECIPIENT') ?: '',
-    'feedback' => getenv('CONTACT_RECIPIENT') ?: '',
-    'store' => getenv('CONTACT_RECIPIENT') ?: '',
-    'complaint' => getenv('CONTACT_RECIPIENT') ?: '',
-    'supplier' => getenv('SUPPLIER_RECIPIENT') ?: (getenv('CONTACT_RECIPIENT') ?: ''),
-    'career' => getenv('CAREERS_RECIPIENT') ?: (getenv('CONTACT_RECIPIENT') ?: ''),
-    'other' => getenv('CONTACT_RECIPIENT') ?: '',
-];
-if (isset($fileConfig['recipients']) && is_array($fileConfig['recipients'])) {
-    $recipients = array_merge($recipients, $fileConfig['recipients']);
+function fileValue(array $file, string $key): string
+{
+    return isset($file[$key]) ? trim((string) $file[$key]) : '';
 }
+
+function envValue(string $name): string
+{
+    $value = getenv($name);
+    return is_string($value) ? trim($value) : '';
+}
+
+function firstValue(string ...$values): string
+{
+    foreach ($values as $value) {
+        if ($value !== '') {
+            return $value;
+        }
+    }
+    return '';
+}
+
+$secret = firstValue(fileValue($fileConfig, 'turnstile_secret'), envValue('TURNSTILE_SECRET_KEY'));
+$smtpHost = firstValue(fileValue($fileConfig, 'smtp_host'), envValue('SMTP_HOST'));
+$smtpPort = (int) (firstValue(fileValue($fileConfig, 'smtp_port'), envValue('SMTP_PORT'), '587'));
+$smtpUser = firstValue(fileValue($fileConfig, 'smtp_username'), envValue('SMTP_USERNAME'));
+$smtpPass = firstValue(fileValue($fileConfig, 'smtp_password'), envValue('SMTP_PASSWORD'));
+$fromEmail = firstValue(fileValue($fileConfig, 'from_email'), envValue('SMTP_FROM_EMAIL'));
+$fromName = firstValue(fileValue($fileConfig, 'from_name'), envValue('SMTP_FROM_NAME'), 'Carrefour Ethiopia');
+
+$fileRecipients = (isset($fileConfig['recipients']) && is_array($fileConfig['recipients']))
+    ? $fileConfig['recipients']
+    : [];
+$sharedInbox = firstValue(fileValue($fileRecipients, 'general'), envValue('CONTACT_RECIPIENT'));
+$recipients = [
+    'general' => $sharedInbox,
+    'feedback' => firstValue(fileValue($fileRecipients, 'feedback'), $sharedInbox),
+    'store' => firstValue(fileValue($fileRecipients, 'store'), $sharedInbox),
+    'complaint' => firstValue(fileValue($fileRecipients, 'complaint'), $sharedInbox),
+    'partnership' => firstValue(fileValue($fileRecipients, 'partnership'), $sharedInbox),
+    'supplier' => firstValue(fileValue($fileRecipients, 'supplier'), envValue('SUPPLIER_RECIPIENT'), $sharedInbox),
+    'career' => firstValue(fileValue($fileRecipients, 'career'), envValue('CAREERS_RECIPIENT'), $sharedInbox),
+    'other' => firstValue(fileValue($fileRecipients, 'other'), $sharedInbox),
+];
 
 if ($secret === '' || $smtpHost === '' || $fromEmail === '') {
     respond(503, ['success' => false, 'code' => 'NOT_CONFIGURED']);

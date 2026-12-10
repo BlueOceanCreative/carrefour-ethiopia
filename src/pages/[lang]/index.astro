@@ -1,8 +1,8 @@
 ---
 import HomePage from "@/components/home/HomePage.astro";
 import PageLayout from "@/layouts/PageLayout.astro";
-import { loadSite } from "@/lib/content";
 import { getDict, isLocale, localePath, type Locale } from "@/lib/i18n";
+import { DEFAULT_SITE_URL } from "@/lib/site-url.mjs";
 
 export function getStaticPaths() {
   return [{ params: { lang: "en" } }, { params: { lang: "am" } }];
@@ -11,22 +11,29 @@ export function getStaticPaths() {
 const lang = Astro.params.lang;
 if (!isLocale(lang)) throw new Error("Unsupported locale");
 const t = getDict(lang);
-const site = loadSite();
 const path = localePath(lang);
+const origin = Astro.site ?? new URL(DEFAULT_SITE_URL);
+const organizationId = new URL("/#organization", origin).href;
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Organization",
-      name: site.siteName,
-      url: new URL(path, Astro.site).href,
+      "@id": organizationId,
+      name: t.meta.siteName,
+      url: origin.href,
       description: t.meta.homeDescription,
+      logo: {
+        "@type": "ImageObject",
+        url: new URL("/brand/logo-color.png", origin).href,
+      },
     },
     {
       "@type": "WebSite",
-      name: site.siteName,
-      url: new URL(path, Astro.site).href,
-      inLanguage: ["en", "am"],
+      name: t.meta.siteName,
+      url: origin.href,
+      inLanguage: lang,
+      publisher: { "@id": organizationId },
     },
   ],
 };

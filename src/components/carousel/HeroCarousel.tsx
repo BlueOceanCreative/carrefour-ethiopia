@@ -1,5 +1,4 @@
 import useEmblaCarousel from "embla-carousel-react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useState } from "react";
 
 export type HeroSlide = {
@@ -17,22 +16,14 @@ export type HeroSlide = {
 
 type Props = {
   slides: HeroSlide[];
-  previousLabel: string;
-  nextLabel: string;
   carouselLabel: string;
   dotLabel: string;
 };
 
-export function HeroCarousel({
-  slides,
-  previousLabel,
-  nextLabel,
-  carouselLabel,
-  dotLabel,
-}: Props) {
+export function HeroCarousel({ slides, carouselLabel, dotLabel }: Props) {
   const [reduceMotion, setReduceMotion] = useState(false);
   const [emblaRef, embla] = useEmblaCarousel({
-    loop: false,
+    loop: true,
     duration: reduceMotion ? 0 : 25,
     watchDrag: true,
   });
@@ -56,23 +47,43 @@ export function HeroCarousel({
     };
   }, [embla]);
 
+  useEffect(() => {
+    if (!embla || reduceMotion || slides.length < 2) return;
+    let timer = window.setInterval(() => embla.scrollNext(), 5500);
+    const stop = () => window.clearInterval(timer);
+    const start = () => {
+      stop();
+      timer = window.setInterval(() => embla.scrollNext(), 5500);
+    };
+    const onHide = () => (document.hidden ? stop() : start());
+    embla.on("pointerDown", stop);
+    embla.on("pointerUp", start);
+    document.addEventListener("visibilitychange", onHide);
+    return () => {
+      stop();
+      embla.off("pointerDown", stop);
+      embla.off("pointerUp", start);
+      document.removeEventListener("visibilitychange", onHide);
+    };
+  }, [embla, reduceMotion, slides.length]);
+
   if (slides.length === 0) return null;
 
   return (
-    <section aria-roledescription="carousel" aria-label={carouselLabel} className="bg-white">
-      <div className="overflow-hidden" ref={emblaRef}>
+    <section aria-roledescription="carousel" aria-label={carouselLabel} className="flex w-full max-w-full flex-col overflow-hidden bg-white">
+      <div className="w-full min-w-0 overflow-hidden" ref={emblaRef}>
         <div className="flex">
           {slides.map((slide, slideIndex) => {
           const Title = slideIndex === index ? "h1" : "p";
           return (
             <div className="min-w-0 flex-[0_0_100%]" key={slide.title} role="group" aria-roledescription="slide" aria-label={`${slideIndex + 1} / ${slides.length}`} aria-hidden={slideIndex !== index}>
-              <article className="grid lg:min-h-[640px] lg:grid-cols-2">
-                <div className="order-2 flex items-center lg:order-1">
-                  <div className="hero-copy w-full max-w-[760px] pb-6 pt-10 lg:py-20">
+              <article className="grid grid-rows-[13rem_auto] lg:grid-cols-[1.25fr_0.75fr] lg:grid-rows-1 lg:items-center xl:min-h-[420px]">
+                <div className="order-2 flex lg:order-1">
+                  <div className="hero-copy w-full max-w-[760px] py-4 lg:py-16">
                     <p className="eyebrow">{slide.eyebrow}</p>
-                    <Title className="hero-heading mt-4 max-w-[16ch] text-brand-ink">{slide.title}</Title>
-                    <p className="mt-5 max-w-md text-lg text-brand-body">{slide.description}</p>
-                    <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                    <Title className="hero-heading mt-2 max-w-none text-brand-ink lg:mt-4 lg:max-w-[16ch]">{slide.title}</Title>
+                    <p className="mt-2 max-w-md text-base text-brand-body lg:mt-5 lg:text-lg">{slide.description}</p>
+                    <div className="mt-3 flex flex-wrap gap-2 lg:mt-8 lg:gap-3">
                       <a className="btn btn-primary" href={slide.primaryHref} tabIndex={slideIndex === index ? 0 : -1}>
                         {slide.primaryLabel}
                       </a>
@@ -82,12 +93,12 @@ export function HeroCarousel({
                     </div>
                   </div>
                 </div>
-                <figure className="relative order-1 min-h-[320px] sm:min-h-[420px] lg:order-2">
+                <figure className="relative order-1 h-52 overflow-hidden lg:order-2 lg:h-64 xl:h-72">
                   <img
                     src={slide.image}
                     alt={slide.alt}
-                    width={1600}
-                    height={1066}
+                    width={960}
+                    height={640}
                     className="absolute inset-0 h-full w-full object-cover"
                     loading={slideIndex === 0 ? "eager" : "lazy"}
                     fetchPriority={slideIndex === 0 ? "high" : "auto"}
@@ -103,13 +114,7 @@ export function HeroCarousel({
         </div>
       </div>
       {slides.length > 1 ? (
-        <div className="hero-copy flex items-center gap-3 pb-8">
-          <button type="button" className="inline-flex size-11 items-center justify-center rounded-[10px] border border-brand-blue text-brand-blue" onClick={() => embla?.scrollPrev()} aria-label={previousLabel}>
-            <ChevronLeft aria-hidden="true" size={20} />
-          </button>
-          <button type="button" className="inline-flex size-11 items-center justify-center rounded-[10px] border border-brand-blue text-brand-blue" onClick={() => embla?.scrollNext()} aria-label={nextLabel}>
-            <ChevronRight aria-hidden="true" size={20} />
-          </button>
+        <div className="hero-copy flex shrink-0 items-center gap-2 py-2 xl:pb-8">
           <div className="flex gap-2" role="tablist">
             {slides.map((dot, dotIndex) => (
               <button

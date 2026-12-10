@@ -1,4 +1,5 @@
 <?php
+// Mail delivery is deferred. This file is not required for the Vercel site build.
 return [
     'turnstile_secret' => '',
     'smtp_host' => '',
@@ -12,6 +13,7 @@ return [
         'feedback' => '',
         'store' => '',
         'complaint' => '',
+        'partnership' => '',
         'supplier' => '',
         'career' => '',
         'other' => '',

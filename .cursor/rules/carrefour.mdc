@@ -36,7 +36,8 @@ Build a premium bilingual Carrefour Ethiopia marketing website for Blue Ocean Cr
 - Offers expire in Africa/Addis_Ababa at build time and in the browser.
 - Legal pages stay marked as drafts until `site.json` says they are approved.
 
-# Contact
+# Deploy
 
-- PHP endpoint in `server/contact`. Secrets stay outside the Astro bundle.
-- Verify Turnstile on the server. Never show success unless SMTP accepts the message.
+- `PUBLIC_URL` is the public origin for canonical URLs, the sitemap and SEO metadata. It is optional.
+- `VERCEL_ENV=production` is the indexed release. Any other value, including a local build, stays `noindex` with no sitemap.
+- Email, SMTP and Turnstile stay unconfigured until that work is approved.

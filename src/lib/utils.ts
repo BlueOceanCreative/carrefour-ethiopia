@@ -6,5 +6,5 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export function isStaging(): boolean {
-  return import.meta.env.PUBLIC_STAGING !== "false";
+  return import.meta.env.VERCEL_ENV !== "production";
 }

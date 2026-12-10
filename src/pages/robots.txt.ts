@@ -1,7 +1,8 @@
 import type { APIRoute } from "astro";
+import { isStaging } from "@/lib/utils";
 
 export const GET: APIRoute = ({ site }) => {
-  const staging = import.meta.env.PUBLIC_STAGING !== "false";
+  const staging = isStaging();
   const body = staging
     ? "User-agent: *\nDisallow: /\n"
     : `User-agent: *\nAllow: /\nSitemap: ${site ?? ""}sitemap-index.xml\n`;

@@ -19,6 +19,7 @@ const storeSchema = z
     city: localized,
     citySlug: z.string().trim().regex(/^[a-z0-9-]+$/),
     status: z.enum(["open", "coming_soon", "temporarily_closed"]),
+    verified: z.boolean(),
     published: z.boolean(),
     address: localized.nullable(),
     phone: z.string().trim().min(3).nullable(),
@@ -36,6 +37,12 @@ const storeSchema = z
       ctx.addIssue({
         code: "custom",
         message: `${store.id} needs both coordinates or neither`,
+      });
+    }
+    if (store.published && store.status === "open" && !store.verified) {
+      ctx.addIssue({
+        code: "custom",
+        message: `${store.id} cannot be listed as open before it is verified`,
       });
     }
     if (store.status === "open" && !store.address) {
@@ -72,6 +79,19 @@ const offerSchema = z
     }
   });
 
+const articleSchema = z.object({
+  slug: z.string().trim().regex(/^[a-z0-9-]+$/),
+  date: z.string().date(),
+  publishAt: z.string().date(),
+  image: z.enum(["signing", "speakers"]),
+  title: localized,
+  summary: localized,
+  body: z.object({
+    en: z.array(z.string().trim().min(1)).min(1),
+    am: z.array(z.string().trim().min(1)).min(1),
+  }),
+});
+
 const siteSchema = z.object({
   siteName: z.string().min(1),
   defaultLanguage: z.enum(["en", "am"]),
@@ -80,7 +100,9 @@ const siteSchema = z.object({
   customerService: z.object({
     phone: z.string().nullable(),
     email: z.string().nullable(),
+    company: localized.nullable(),
     address: localized.nullable(),
+    tin: z.string().trim().min(1).nullable(),
   }),
   social: z.object({
     facebook: z.string().url().nullable(),
@@ -156,6 +178,12 @@ export function parseOffers(data, stores) {
   return offers;
 }
 
+export function parseNews(data) {
+  const articles = z.array(articleSchema).parse(data);
+  unique(articles.map((article) => article.slug), "news slug");
+  return articles;
+}
+
 export function parseSite(data) {
   return siteSchema.parse(data);
 }
@@ -174,6 +202,15 @@ export function loadOffers() {
 
 export function activeOffers(now = new Date()) {
   return loadOffers().filter((offer) => isOfferActive(offer, now));
+}
+
+export function loadNews() {
+  return parseNews(readJson("news.json"));
+}
+
+export function publishedNews(now = new Date()) {
+  const today = zonedDate(now);
+  return loadNews().filter((article) => article.publishAt <= today);
 }
 
 export function loadSite() {

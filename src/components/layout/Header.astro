@@ -13,7 +13,7 @@ const pathname = Astro.url.pathname;
 const items = [
   { href: localePath(lang), label: t.nav.home },
   { href: localePath(lang, "/stores/"), label: t.nav.stores },
-  { href: localePath(lang, "/offers/"), label: t.nav.offers },
+  { href: localePath(lang, "/news/"), label: t.nav.news },
   {
     href: localePath(lang, "/about/"),
     label: t.nav.about,
@@ -23,17 +23,15 @@ const items = [
       { href: localePath(lang, "/about/#commitments"), label: t.nav.commitments },
     ],
   },
-  { href: localePath(lang, "/suppliers/"), label: t.nav.suppliers },
-  { href: localePath(lang, "/careers/"), label: t.nav.careers },
   { href: localePath(lang, "/contact/"), label: t.nav.contact },
 ];
 ---
 
-<header data-header class="sticky top-0 z-40 border-b border-brand-border bg-white">
-  <div data-utility class="bg-brand-blue text-white">
-    <div class="site-container flex h-9 items-center justify-between gap-4 text-sm">
-      <p>{t.welcome}</p>
-      <div class="flex items-center gap-2 font-semibold" aria-label={t.a11y.language}>
+<header class="sticky top-0 z-50 border-b border-brand-border bg-white">
+  <div class="bg-brand-blue text-white">
+    <div class="site-container flex h-9 items-center justify-between gap-3 text-sm">
+      <p class="min-w-0 truncate">{t.welcome}</p>
+      <div class="flex shrink-0 items-center gap-2 font-semibold" aria-label={t.a11y.language}>
         {lang === "en" ? (
           <span aria-current="true">EN</span>
         ) : (
@@ -48,13 +46,13 @@ const items = [
       </div>
     </div>
   </div>
-  <div data-main class="site-container flex h-24 items-center gap-4">
-    <a href={localePath(lang)} class="shrink-0">
-      <img src="/brand/logo-color.png" alt={t.a11y.logo} width="148" height="76" class="h-[72px] w-auto" />
+  <div class="site-container flex h-20 min-w-0 items-center gap-3 sm:h-24">
+    <a href={localePath(lang)} class="min-w-0 shrink">
+      <img src="/brand/logo-color.png" alt={t.a11y.logo} width="148" height="76" class="h-14 w-auto max-w-[42vw] sm:h-[72px] sm:max-w-none" />
     </a>
-    <div class="ml-auto flex items-center gap-3">
+    <div class="ml-auto flex min-w-0 items-center gap-2 sm:gap-3">
       <DesktopNav client:load items={items} pathname={pathname} />
-      <a class="btn btn-primary hidden sm:inline-flex" href={localePath(lang, "/stores/")}>{t.nav.findStore}</a>
+      <a class="btn btn-primary hidden lg:inline-flex" href={localePath(lang, "/stores/")}>{t.nav.findStore}</a>
       <MobileMenu
         client:load
         items={items}
@@ -73,23 +71,3 @@ const items = [
     </div>
   </div>
 </header>
-<script>
-  const header = document.querySelector("[data-header]");
-  const onScroll = () => {
-    if (!header) return;
-    header.toggleAttribute("data-compact", window.scrollY > 48);
-  };
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
-</script>
-<style>
-  [data-header][data-compact] [data-utility] {
-    display: none;
-  }
-  [data-header][data-compact] [data-main] {
-    height: 4.5rem;
-  }
-  [data-header][data-compact] [data-main] img {
-    height: 52px;
-  }
-</style>

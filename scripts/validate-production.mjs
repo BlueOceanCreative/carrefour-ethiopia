@@ -1,7 +1,7 @@
 import { loadSite } from "../src/data/load.mjs";
 
-if (process.env.PUBLIC_STAGING !== "false") {
-  console.log("Staging build. Production approval gates were not applied.");
+if (process.env.VERCEL_ENV !== "production") {
+  console.log("Not a Vercel production build. Production approval gates were not applied.");
   process.exit(0);
 }
 

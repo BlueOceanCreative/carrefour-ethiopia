@@ -70,10 +70,23 @@
 html {
   scroll-behavior: smooth;
   overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.leaflet-container {
+  z-index: 0;
+  isolation: isolate;
+}
+
+.leaflet-container img {
+  max-width: none;
 }
 
 body {
   margin: 0;
+  min-width: 0;
+  overflow-x: clip;
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.6;
@@ -94,17 +107,26 @@ html[lang="am"] :is(h1, h2, h3, .hero-heading) {
 }
 
 .hero-heading {
-  font-size: clamp(2.125rem, 5vw, 4.5rem);
+  font-size: clamp(1.55rem, 4.6vw, 2.35rem);
   font-weight: 700;
-  line-height: 1.06;
-  letter-spacing: -0.035em;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+@media (min-width: 1280px) {
+  .hero-heading {
+    font-size: clamp(2.125rem, 5vw, 4.5rem);
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+  }
 }
 
 .page-heading {
-  font-size: clamp(1.875rem, 4vw, 3.5rem);
+  font-size: clamp(1.75rem, 7vw, 3.5rem);
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
 }
 
 .section-heading {
@@ -114,11 +136,28 @@ html[lang="am"] :is(h1, h2, h3, .hero-heading) {
   letter-spacing: -0.03em;
 }
 
+img,
+picture,
+video {
+  max-width: 100%;
+}
+
+picture {
+  display: block;
+}
+
+@layer components {
+  .site-container {
+    max-width: 1440px;
+  }
+}
+
 .site-container {
   width: 100%;
-  max-width: 1440px;
+  min-width: 0;
   margin-inline: auto;
-  padding-inline: clamp(16px, 4vw, 64px);
+  padding-left: max(clamp(16px, 4vw, 64px), env(safe-area-inset-left));
+  padding-right: max(clamp(16px, 4vw, 64px), env(safe-area-inset-right));
 }
 
 .section-spacing {
@@ -126,11 +165,17 @@ html[lang="am"] :is(h1, h2, h3, .hero-heading) {
 }
 
 .hero-copy {
-  padding-left: max(
-    clamp(16px, 4vw, 64px),
-    calc((100vw - 1440px) / 2 + clamp(16px, 4vw, 64px))
-  );
-  padding-right: clamp(20px, 4vw, 56px);
+  padding-inline: clamp(16px, 4vw, 40px);
+}
+
+@media (min-width: 1280px) {
+  .hero-copy {
+    padding-left: max(
+      clamp(16px, 4vw, 64px),
+      calc((100vw - 1440px) / 2 + clamp(16px, 4vw, 64px))
+    );
+    padding-right: clamp(20px, 4vw, 56px);
+  }
 }
 
 .eyebrow {
@@ -147,8 +192,13 @@ html[lang="am"] .eyebrow {
   font-size: 0.95rem;
 }
 
+@layer components {
+  .btn {
+    display: inline-flex;
+  }
+}
+
 .btn {
-  display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
@@ -227,6 +277,103 @@ html[lang="am"] .eyebrow {
 
 .media-zoom:hover img {
   transform: scale(1.035);
+}
+
+.range-icon {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border-radius: 14px;
+  transition: transform 280ms ease;
+}
+
+.hover-card {
+  position: relative;
+  transition:
+    transform 240ms ease,
+    box-shadow 240ms ease,
+    border-color 240ms ease,
+    background-color 240ms ease;
+}
+
+.hover-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--brand-blue), var(--brand-red));
+  transition: transform 320ms ease;
+  pointer-events: none;
+}
+
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+html.reveal-ready .reveal:not(.is-in) {
+  opacity: 0;
+}
+
+html.reveal-ready .reveal.is-in {
+  animation: reveal-rise 0.7s ease both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+html.reveal-ready .hover-card.reveal.is-in {
+  animation-name: reveal-fade;
+}
+
+.quick-link {
+  transition: background-color 200ms ease;
+}
+
+.quick-link svg {
+  transition: transform 240ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hover-card:hover {
+    transform: translateY(-6px);
+    border-color: transparent;
+    box-shadow: 0 16px 32px rgba(10, 77, 162, 0.12);
+  }
+
+  .hover-card:hover::after {
+    transform: scaleX(1);
+  }
+
+  .hover-card:hover .range-icon {
+    transform: translateY(-2px) scale(1.08) rotate(-8deg);
+  }
+
+  .quick-link:hover {
+    background: var(--brand-soft);
+  }
+
+  .quick-link:hover svg {
+    transform: scale(1.15) rotate(-6deg);
+  }
 }
 
 :focus-visible {
@@ -349,7 +496,10 @@ details[open] .acc-panel {
     scroll-behavior: auto !important;
   }
 
-  .media-zoom:hover img {
+  .media-zoom:hover img,
+  .hover-card:hover,
+  .hover-card:hover .range-icon,
+  .quick-link:hover svg {
     transform: none;
   }
 }

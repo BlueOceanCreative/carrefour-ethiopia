@@ -1,0 +1,54 @@
+[
+  {
+    "slug": "carrefour-comes-to-ethiopia",
+    "date": "2026-01-05",
+    "publishAt": "2026-01-05",
+    "image": "signing",
+    "title": {
+      "en": "Carrefour comes to Ethiopia",
+      "am": "ካርፉር ወደ ኢትዮጵያ መጣ"
+    },
+    "summary": {
+      "en": "Carrefour and Queens Supermarket PLC, a member of MIDROC Investment Group, sign a franchise and supply agreement.",
+      "am": "ካርፉር እና የMIDROC ኢንቨስትመንት ግሩፕ አባል የሆነው ኩዊንስ ሱፐርማርኬት ኃ/የተ/የግ/ማ የፍራንቻይዝና የአቅርቦት ስምምነት ተፈራረሙ።"
+    },
+    "body": {
+      "en": [
+        "On 5 January 2026, Carrefour and Queens Supermarket PLC, a member of MIDROC Investment Group, announced a franchise and supply agreement that brings Carrefour to Ethiopia.",
+        "Under the agreement, Queens' 13 existing stores are being converted to Carrefour, with Carrefour's product range, standards and expertise. The partners plan to open 17 more stores by 2028.",
+        "The partnership also aims to connect Ethiopian producers of coffee, tea, spices and fresh produce to Carrefour's supply chain."
+      ],
+      "am": [
+        "ጥር 5 ቀን 2026 (እ.ኤ.አ.) ካርፉር እና የMIDROC ኢንቨስትመንት ግሩፕ አባል የሆነው ኩዊንስ ሱፐርማርኬት ኃ/የተ/የግ/ማ ካርፉርን ወደ ኢትዮጵያ የሚያመጣ የፍራንቻይዝና የአቅርቦት ስምምነት ይፋ አደረጉ።",
+        "በስምምነቱ መሠረት 13ቱ ነባር የኩዊንስ መደብሮች በካርፉር የምርት ዓይነቶች፣ ደረጃዎችና ልምድ ወደ ካርፉር መደብሮች እየተቀየሩ ነው። አጋሮቹ እስከ 2028 ድረስ ተጨማሪ 17 መደብሮችን ለመክፈት አቅደዋል።",
+        "አጋርነቱ የኢትዮጵያ የቡና፣ የሻይ፣ የቅመማ ቅመምና የትኩስ ምርት አምራቾችን ከካርፉር የአቅርቦት ሰንሰለት ጋር የማገናኘት ዓላማም አለው።"
+      ]
+    }
+  },
+  {
+    "slug": "carrefour-opens-in-ethiopia",
+    "date": "2026-12-08",
+    "publishAt": "2026-12-08",
+    "image": "speakers",
+    "title": {
+      "en": "Carrefour opens its doors in Ethiopia",
+      "am": "ካርፉር በኢትዮጵያ በሩን ከፈተ"
+    },
+    "summary": {
+      "en": "The first Carrefour stores in Ethiopia welcome their first shoppers.",
+      "am": "በኢትዮጵያ የመጀመሪያዎቹ የካርፉር መደብሮች የመጀመሪያ ደንበኞቻቸውን ተቀበሉ።"
+    },
+    "body": {
+      "en": [
+        "On 8 December 2026, the first Carrefour stores in Ethiopia opened their doors to shoppers.",
+        "Customers can now find fresh food and everyday essentials in Carrefour stores, with more stores opening in the coming months.",
+        "Use our store finder to find the Carrefour nearest you."
+      ],
+      "am": [
+        "ኅዳር 29 ቀን 2019 ዓ.ም. በኢትዮጵያ የመጀመሪያዎቹ የካርፉር መደብሮች ለደንበኞች በራቸውን ከፈቱ።",
+        "ደንበኞች አሁን ትኩስ ምግብን እና የዕለት ተዕለት ፍላጎቶችን በካርፉር መደብሮች ማግኘት ይችላሉ፤ በሚቀጥሉት ወራትም ተጨማሪ መደብሮች ይከፈታሉ።",
+        "በአቅራቢያዎ ያለውን ካርፉር ለማግኘት የቅርንጫፍ መፈለጊያችንን ይጠቀሙ።"
+      ]
+    }
+  }
+]

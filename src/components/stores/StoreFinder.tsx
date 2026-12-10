@@ -161,11 +161,8 @@ function StoreRow({ store, lang, copy }: { store: StoreRecord; lang: Locale; cop
       ? `https://www.google.com/maps/dir/?api=1&destination=${store.latitude},${store.longitude}`
       : null;
   return (
-    <article className="border border-brand-border bg-white p-5">
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="bg-brand-soft px-2 py-1 text-xs font-semibold text-brand-blue">{copy.proposed}</span>
-        <span className="text-xs font-semibold uppercase tracking-wide text-brand-muted">{copy.statusLabels[store.status]}</span>
-      </div>
+    <article className="hover-card border border-brand-border bg-white p-5">
+      <p className="text-xs font-semibold uppercase tracking-wide text-brand-blue">{copy.statusLabels[store.status]}</p>
       <h2 className="mt-3 text-xl font-semibold">
         <a href={href} className="hover:text-brand-blue">
           {text(store.name, lang)}

@@ -13,8 +13,8 @@ const lang = Astro.params.lang;
 if (!isLocale(lang)) throw new Error("Unsupported locale");
 const t = getDict(lang);
 const site = loadSite();
-const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || "/api/submit.php";
-const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "";
+const endpoint = "/api/submit.php";
+const siteKey = "";
 ---
 
 <PageLayout lang={lang} title={`${t.meta.contactTitle} | ${t.meta.siteName}`} description={t.meta.contactDescription} path={localePath(lang, "/contact/")}>
@@ -37,10 +37,16 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "";
             <dd><a class="text-brand-blue" href={`mailto:${site.customerService.email}`}>{site.customerService.email}</a></dd>
           </div>
         ) : null}
-        {site.customerService.address ? (
+        {site.customerService.address && site.customerService.company ? (
           <div>
-            <dt class="font-semibold">{t.storeDetail.address}</dt>
-            <dd>{site.customerService.address[lang]}</dd>
+            <dt class="font-semibold">{t.contact.headOffice}</dt>
+            <dd class="mt-1 text-brand-body">{site.customerService.company[lang]}</dd>
+            <dd class="text-brand-body">{site.customerService.address[lang]}</dd>
+            {site.customerService.tin ? (
+              <dd class="text-brand-body">
+                {t.contact.tin} {site.customerService.tin}
+              </dd>
+            ) : null}
           </div>
         ) : null}
       </dl>

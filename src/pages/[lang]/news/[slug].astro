@@ -1,0 +1,39 @@
+---
+import { Picture } from "astro:assets";
+import Breadcrumbs from "@/components/shared/Breadcrumbs.astro";
+import PageLayout from "@/layouts/PageLayout.astro";
+import { publishedNews } from "@/lib/content";
+import { getDict, isLocale, localePath, text, type Locale } from "@/lib/i18n";
+import signing from "@/assets/photos/signing-exchange.jpg";
+import speakers from "@/assets/photos/partnership-speakers.jpg";
+
+export function getStaticPaths() {
+  const langs: Locale[] = ["en", "am"];
+  return langs.flatMap((lang) =>
+    publishedNews().map((article) => ({
+      params: { lang, slug: article.slug },
+      props: { article },
+    })),
+  );
+}
+
+const images = { signing, speakers };
+const lang = Astro.params.lang;
+if (!isLocale(lang)) throw new Error("Unsupported locale");
+const article = publishedNews().find((item) => item.slug === Astro.params.slug);
+if (!article) throw new Error("Missing article");
+const t = getDict(lang);
+---
+
+<PageLayout lang={lang} title={`${text(article.title, lang)} | ${t.meta.siteName}`} description={text(article.summary, lang)} path={localePath(lang, `/news/${article.slug}/`)}>
+  <article class="site-container min-w-0 max-w-4xl pb-16 pt-8 sm:pt-10">
+    <Breadcrumbs lang={lang} items={[{ label: t.nav.news, href: localePath(lang, "/news/") }, { label: text(article.title, lang) }]} />
+    <p class="mt-8 text-sm text-brand-muted">{article.date}</p>
+    <h1 class="page-heading mt-3">{text(article.title, lang)}</h1>
+    <p class="mt-5 text-lg text-brand-body">{text(article.summary, lang)}</p>
+    <Picture src={images[article.image]} formats={["avif", "webp"]} widths={[640, 960, 1280]} sizes="(min-width: 1024px) 896px, 100vw" alt={text(article.title, lang)} class="mt-6 aspect-[3/2] w-full object-cover object-center sm:mt-8" />
+    <div class="mt-8 space-y-5 text-lg text-brand-body">
+      {article.body[lang].map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </article>
+</PageLayout>

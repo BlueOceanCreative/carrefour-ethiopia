@@ -1,0 +1,23 @@
+---
+import { Apple, Beef, Croissant, Milk, ShoppingBasket, Sparkles } from "@lucide/astro";
+
+const marks = {
+  produce: { icon: Apple, bg: "#e5f6e3", fill: "#62c45a", stroke: "#1b7a32" },
+  bakery: { icon: Croissant, bg: "#fff1d6", fill: "#f0b429", stroke: "#c56a00" },
+  dairy: { icon: Milk, bg: "#e8f3ff", fill: "#8ec0ff", stroke: "#1d5fae" },
+  meat: { icon: Beef, bg: "#fde8e6", fill: "#ef6b5a", stroke: "#b42318" },
+  grocery: { icon: ShoppingBasket, bg: "#fff6d8", fill: "#f5c451", stroke: "#a16207" },
+  household: { icon: Sparkles, bg: "#eee9ff", fill: "#a894ff", stroke: "#5b3fd6" },
+} as const;
+
+interface Props {
+  id: string;
+}
+
+const mark = marks[Astro.props.id as keyof typeof marks] ?? marks.household;
+const Icon = mark.icon;
+---
+
+<span class="range-icon" style={`background:${mark.bg};color:${mark.stroke}`}>
+  <Icon size={26} strokeWidth={2.25} fill={mark.fill} color={mark.stroke} aria-hidden="true" />
+</span>

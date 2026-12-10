@@ -16,8 +16,9 @@ Carrefour Ethiopia is a static Astro site. Blue Ocean Creatives maintains conten
 - Official logo SVG and brand guidelines are still outstanding. The site uses the supplied raster logo.
 - The exterior and interior photographs are international Carrefour stores. Captions say so. They are not Ethiopian branches.
 - Privacy and terms are drafts (`legal.privacyApproved` and `legal.termsApproved` are false).
-- Staging is the default: `noindex`, no sitemap, analytics off.
+- Preview and local builds are `noindex` and have no sitemap. A Vercel production deployment is indexed.
+- Email, SMTP and Turnstile are not configured yet.
 
 ## Deploy
 
-Upload `dist/` to the site root. Deploy `server/contact` separately to `/api/` so a frontend upload does not delete `submit.php`. Install PHPMailer there and copy `config.example.php` to an untracked `config.php`.
+Vercel can build the site with no environment variables. Set `PUBLIC_URL` when the public origin should differ from `https://carrefour.blueoceancreatives.com`. `VERCEL_ENV=production` publishes the sitemap and allows indexing.

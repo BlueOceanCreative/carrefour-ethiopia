@@ -1,0 +1,31 @@
+---
+import { MapPin } from "@lucide/astro";
+import { getDict, type Locale } from "@/lib/i18n";
+
+interface Props {
+  lang: Locale;
+  level?: "h1" | "h2";
+}
+
+const { lang, level = "h2" } = Astro.props;
+const t = getDict(lang);
+const Title = level;
+---
+
+<section class="section-spacing">
+  <div class="site-container">
+    <div class="overflow-hidden border border-brand-border bg-white">
+      <div class="h-1.5 bg-brand-blue"></div>
+      <div class="grid items-center gap-8 px-6 py-12 sm:px-10 lg:grid-cols-[auto_1fr] lg:gap-12 lg:py-16">
+        <div class="flex h-20 w-20 items-center justify-center bg-brand-soft text-brand-blue">
+          <MapPin aria-hidden="true" size={36} stroke-width={1.75} />
+        </div>
+        <div>
+          <p class="eyebrow">{t.storesComing.eyebrow}</p>
+          <Title class="section-heading mt-3">{t.storesComing.title}</Title>
+          <p class="mt-4 max-w-2xl text-lg text-brand-body">{t.storesComing.text}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

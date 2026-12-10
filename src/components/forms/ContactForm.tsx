@@ -3,7 +3,7 @@ import type { StoreRecord } from "@/data/load";
 import type { Locale } from "@/lib/i18n";
 import { text } from "@/lib/i18n";
 
-const inquiries = ["general", "feedback", "store", "complaint", "supplier", "career", "other"] as const;
+const inquiries = ["general", "feedback", "store", "complaint", "partnership", "supplier", "career", "other"] as const;
 
 type Copy = {
   name: string;

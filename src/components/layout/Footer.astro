@@ -1,5 +1,5 @@
 ---
-import { getDict, localePath, swapLocale, type Locale } from "@/lib/i18n";
+import { getDict, localePath, type Locale } from "@/lib/i18n";
 import { loadSite } from "@/lib/content";
 import { isStaging } from "@/lib/utils";
 
@@ -10,7 +10,6 @@ interface Props {
 const { lang } = Astro.props;
 const t = getDict(lang);
 const site = loadSite();
-const pathname = Astro.url.pathname;
 const socials = Object.entries(site.social).filter((entry) => Boolean(entry[1])) as [string, string][];
 const groups = [
   {
@@ -18,7 +17,7 @@ const groups = [
     links: [
       [t.nav.home, localePath(lang)],
       [t.nav.stores, localePath(lang, "/stores/")],
-      [t.nav.offers, localePath(lang, "/offers/")],
+      [t.nav.news, localePath(lang, "/news/")],
       [t.nav.about, localePath(lang, "/about/")],
     ],
   },
@@ -28,13 +27,6 @@ const groups = [
       [t.nav.ourStory, localePath(lang, "/about/#story")],
       [t.nav.partnership, localePath(lang, "/about/#partnership")],
       [t.nav.commitments, localePath(lang, "/about/#commitments")],
-    ],
-  },
-  {
-    title: t.footer.opportunities,
-    links: [
-      [t.nav.suppliers, localePath(lang, "/suppliers/")],
-      [t.nav.careers, localePath(lang, "/careers/")],
     ],
   },
   {
@@ -59,6 +51,20 @@ const groups = [
         </div>
         <p class="mt-6 max-w-sm text-white/85">{t.footer.tagline}</p>
         <p class="mt-4 max-w-sm text-sm text-white/70">{t.footer.partnership}</p>
+        {site.customerService.company && site.customerService.address ? (
+          <p class="mt-4 max-w-sm text-sm text-white/70">
+            {site.customerService.company[lang]}
+            <br />
+            {site.customerService.address[lang]}
+            {site.customerService.tin ? (
+              <>
+                <br />
+                {t.contact.tin} {site.customerService.tin}
+              </>
+            ) : null}
+          </p>
+        ) : null}
+        <img src="/brand/partnership-lockup.png" alt={t.a11y.partnershipMark} width="648" height="178" class="mt-6 w-full max-w-xs bg-white px-3 py-2" />
         {socials.length > 0 ? (
           <ul class="mt-5 flex flex-wrap gap-3 text-sm">
             {socials.map(([name, href]) => (
@@ -67,7 +73,7 @@ const groups = [
           </ul>
         ) : null}
       </div>
-      <div class="hidden gap-8 sm:grid sm:grid-cols-2 lg:grid-cols-4">
+      <div class="hidden gap-8 sm:grid sm:grid-cols-3">
         {groups.map((group) => (
           <div>
             <h2 class="text-sm font-semibold uppercase tracking-wide text-white/70">{group.title}</h2>
@@ -99,18 +105,16 @@ const groups = [
         ))}
       </div>
     </div>
-    <div class="mt-12 flex flex-col gap-4 border-t border-white/15 pt-6 text-sm text-white/75 sm:flex-row sm:items-center sm:justify-between">
-      <p>{t.footer.rights}</p>
-      <div class="flex flex-wrap items-center gap-4">
-        <a href={localePath(lang, "/privacy/")}>{t.footer.privacy}</a>
-        <a href={localePath(lang, "/terms/")}>{t.footer.terms}</a>
-        <span aria-label={t.a11y.language}>
-          <a href={swapLocale(pathname, "en")} hrefLang="en">EN</a>
-          <span aria-hidden="true"> · </span>
-          <a href={swapLocale(pathname, "am")} hrefLang="am" lang="am">አማ</a>
-        </span>
-      </div>
+    <div class="mt-12 flex flex-wrap items-center gap-4 border-t border-white/15 pt-6 text-sm text-white/75">
+      <a href={localePath(lang, "/privacy/")}>{t.footer.privacy}</a>
+      <a href={localePath(lang, "/terms/")}>{t.footer.terms}</a>
     </div>
-    <p class="mt-4 text-sm text-white/60">{t.footer.credit}</p>
+    <div class="mt-4 flex flex-col gap-2 text-sm text-white/75 sm:flex-row sm:items-center sm:justify-between">
+      <p>{t.footer.rights}</p>
+      <p>
+        {t.footer.creditBefore}{" "}
+        <a class="text-white underline-offset-2 hover:underline" href="https://blueoceancreatives.com" rel="noopener noreferrer">Blue Ocean Creatives</a>
+      </p>
+    </div>
   </div>
 </footer>

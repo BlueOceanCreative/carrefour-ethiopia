@@ -1,0 +1,43 @@
+---
+import { Picture } from "astro:assets";
+import Breadcrumbs from "@/components/shared/Breadcrumbs.astro";
+import PageLayout from "@/layouts/PageLayout.astro";
+import { publishedNews } from "@/lib/content";
+import { getDict, isLocale, localePath, text } from "@/lib/i18n";
+import signing from "@/assets/photos/signing-exchange.jpg";
+import speakers from "@/assets/photos/partnership-speakers.jpg";
+
+export function getStaticPaths() {
+  return [{ params: { lang: "en" } }, { params: { lang: "am" } }];
+}
+
+const images = { signing, speakers };
+const lang = Astro.params.lang;
+if (!isLocale(lang)) throw new Error("Unsupported locale");
+const t = getDict(lang);
+const articles = publishedNews();
+---
+
+<PageLayout lang={lang} title={`${t.meta.newsTitle} | ${t.meta.siteName}`} description={t.meta.newsDescription} path={localePath(lang, "/news/")}>
+  <section class="site-container pb-16 pt-10">
+    <Breadcrumbs lang={lang} items={[{ label: t.nav.news }]} />
+    <p class="eyebrow mt-8">{t.newsPage.eyebrow}</p>
+    <h1 class="page-heading mt-3">{t.newsPage.title}</h1>
+    <p class="mt-4 max-w-2xl text-lg text-brand-body">{t.newsPage.intro}</p>
+    <ul class="mt-10 grid gap-6 lg:grid-cols-2">
+      {articles.map((article) => (
+        <li>
+          <a href={localePath(lang, `/news/${article.slug}/`)} class="hover-card block h-full border border-brand-border bg-white">
+            <Picture src={images[article.image]} formats={["avif", "webp"]} widths={[640, 960]} sizes="(min-width: 1024px) 50vw, 100vw" alt={text(article.title, lang)} class="aspect-[3/2] w-full object-cover object-center" />
+            <div class="p-6">
+              <p class="text-sm text-brand-muted">{article.date}</p>
+              <h2 class="mt-3 text-2xl font-semibold">{text(article.title, lang)}</h2>
+              <p class="mt-3 text-brand-body">{text(article.summary, lang)}</p>
+              <span class="mt-6 inline-block text-sm font-semibold text-brand-blue">{t.newsPage.readMore}</span>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</PageLayout>

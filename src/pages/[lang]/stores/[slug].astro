@@ -1,7 +1,7 @@
 ---
 import Breadcrumbs from "@/components/shared/Breadcrumbs.astro";
 import PageLayout from "@/layouts/PageLayout.astro";
-import { activeOffers, publishedStores } from "@/lib/content";
+import { publishedStores } from "@/lib/content";
 import { getDict, isLocale, localePath, text, type Locale } from "@/lib/i18n";
 import { cityViews } from "@/lib/stores";
 
@@ -20,7 +20,6 @@ if (!isLocale(lang)) throw new Error("Unsupported locale");
 const store = publishedStores().find((item) => item.slug === Astro.params.slug);
 if (!store) throw new Error("Missing store");
 const t = getDict(lang);
-const offers = activeOffers().filter((offer) => offer.allStores || offer.storeIds.includes(store.id));
 const nearby = publishedStores().filter((item) => item.id !== store.id && item.citySlug === store.citySlug);
 const view = cityViews[store.citySlug] ?? cityViews["addis-ababa"];
 const directions =
@@ -35,13 +34,12 @@ const description = `${text(store.name, lang)}, ${text(store.city, lang)}. ${t.s
   <section class="site-container pb-16 pt-10">
     <Breadcrumbs lang={lang} items={[{ label: t.nav.stores, href: localePath(lang, "/stores/") }, { label: text(store.name, lang) }]} />
     <div class="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
-      <div class="border border-dashed border-brand-border bg-brand-surface p-8">
+      <div class="border border-brand-border bg-brand-surface p-8">
         <p class="text-sm font-medium text-brand-muted">{t.storeDetail.gallery}</p>
         <p class="mt-3 text-lg">{t.storeDetail.galleryPending}</p>
       </div>
       <div>
-        <p class="text-sm font-semibold uppercase tracking-wide text-brand-blue">{t.storesSection.proposed}</p>
-        <h1 class="page-heading mt-3">{text(store.name, lang)}</h1>
+        <h1 class="page-heading">{text(store.name, lang)}</h1>
         <p class="mt-3 text-lg text-brand-body">{text(store.city, lang)} · {t.status[store.status]}</p>
         <dl class="mt-8 space-y-5">
           <div>
@@ -78,25 +76,12 @@ const description = `${text(store.name, lang)}, ${text(store.city, lang)}. ${t.s
       <div id="store-context-map" class="h-[360px] bg-brand-surface" data-lat={view.lat} data-lng={view.lng} data-zoom={view.zoom}></div>
       <p class="mt-3 text-sm text-brand-muted">{t.storeDetail.mapNote}</p>
     </div>
-    <div class="mt-12">
-      <h2 class="text-2xl font-semibold">{t.storeDetail.offers}</h2>
-      {offers.length === 0 ? <p class="mt-3 text-brand-body">{t.storeDetail.noOffers}</p> : (
-        <ul class="mt-4 grid gap-3 sm:grid-cols-2" data-offer-list>
-          {offers.map((offer) => (
-            <li data-valid-from={offer.validFrom} data-valid-to={offer.validTo} class="border border-brand-border p-4">
-              <h3 class="font-semibold">{text(offer.title, lang)}</h3>
-              <p class="mt-2 text-sm text-brand-muted">{t.offersPage.valid}: {offer.validFrom} – {offer.validTo}</p>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
     {nearby.length ? (
       <div class="mt-12">
         <h2 class="text-2xl font-semibold">{t.storeDetail.nearby}</h2>
         <ul class="mt-4 grid gap-3 md:grid-cols-2">
           {nearby.map((item) => (
-            <li><a class="block border border-brand-border p-4 font-semibold hover:border-brand-blue" href={localePath(lang, `/stores/${item.slug}/`)}>{text(item.name, lang)}</a></li>
+            <li><a class="hover-card block border border-brand-border bg-white p-4 font-semibold" href={localePath(lang, `/stores/${item.slug}/`)}>{text(item.name, lang)}</a></li>
           ))}
         </ul>
       </div>
@@ -131,16 +116,4 @@ const description = `${text(store.name, lang)}, ${text(store.city, lang)}. ${t.s
       void run();
     }
   }
-
-  const today = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Africa/Addis_Ababa",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(new Date());
-  document.querySelectorAll("[data-valid-to]").forEach((item) => {
-    const from = item.getAttribute("data-valid-from");
-    const to = item.getAttribute("data-valid-to");
-    if (!from || !to || today < from || today > to) item.remove();
-  });
 </script>

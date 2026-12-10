@@ -1,7 +1,8 @@
 ---
 import "@/styles/global.css";
+import { DEFAULT_SITE_URL } from "@/lib/site-url.mjs";
 import { isStaging } from "@/lib/utils";
-import { swapLocale, type Locale } from "@/lib/i18n";
+import { getDict, swapLocale, type Locale } from "@/lib/i18n";
 
 interface Props {
   lang: Locale;
@@ -13,20 +14,21 @@ interface Props {
 }
 
 const { lang, title, description, path, noindex = false, jsonLd } = Astro.props;
-const site = Astro.site ?? new URL("https://carrefour.blueoceancreatives.com");
+const site = Astro.site ?? new URL(DEFAULT_SITE_URL);
 const canonical = new URL(path, site);
 const staging = isStaging();
 const robots = staging || noindex ? "noindex, nofollow" : "index, follow";
 const image = new URL("/og.jpg", site);
 const enPath = swapLocale(path, "en");
 const amPath = swapLocale(path, "am");
+const imageAlt = getDict(lang).meta.siteName;
 ---
 
 <!doctype html>
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
@@ -35,19 +37,57 @@ const amPath = swapLocale(path, "am");
     <link rel="alternate" hreflang="am" href={new URL(amPath, site).href} />
     <link rel="alternate" hreflang="x-default" href={new URL(enPath, site).href} />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Carrefour Ethiopia" />
+    <meta property="og:site_name" content={imageAlt} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical.href} />
     <meta property="og:image" content={image.href} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:locale" content={lang === "am" ? "am_ET" : "en_ET"} />
+    <meta property="og:locale:alternate" content={lang === "am" ? "en_ET" : "am_ET"} />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="/favicon.png" type="image/png" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image.href} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    <meta name="theme-color" content="#0A4DA2" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     {jsonLd ? <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} /> : null}
     <slot name="head" />
   </head>
   <body>
     <slot />
+    <script is:inline>
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const root = document.querySelector("#main");
+        if (root) {
+          document.documentElement.classList.add("reveal-ready");
+          root.querySelectorAll("section").forEach((section) => section.classList.add("reveal"));
+          root.querySelectorAll(".hover-card").forEach((card) => {
+            card.classList.add("reveal");
+            const siblings = [...card.parentElement.children];
+            const index = siblings.indexOf(card);
+            card.style.setProperty("--reveal-delay", `${Math.min(index, 7) * 80}ms`);
+          });
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add("is-in");
+                observer.unobserve(entry.target);
+              });
+            },
+            { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
+          );
+          root.querySelectorAll(".reveal").forEach((node) => observer.observe(node));
+        }
+      }
+    </script>
   </body>
 </html>

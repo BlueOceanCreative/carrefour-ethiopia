@@ -30,10 +30,10 @@ Store, offer, category, and site data are JSON files in `src/data`. UI copy is i
 
 News, announcement, and job listing pages are intentionally absent until approved content exists.
 
-## Contact form
+## Deploy
 
-The browser posts to `PUBLIC_CONTACT_ENDPOINT` (default `/api/submit.php`). The PHP handler is in `server/contact` and must be deployed beside the static site, not deleted when `dist/` is uploaded. Copy `config.example.php` to `config.php` outside git and install PHPMailer with Composer in that folder.
+The site builds on Vercel with no environment variables. `PUBLIC_URL` is optional and, when set, is the origin used for canonical URLs, Open Graph metadata and the sitemap. Without it, those links use `https://carrefour.blueoceancreatives.com`.
 
-## Staging
+Vercel sets `VERCEL_ENV`. A production deployment is indexed and includes a sitemap. Preview deployments and local builds send `noindex` and omit the sitemap.
 
-`PUBLIC_STAGING` defaults to staging. Staging sends `noindex` and does not emit a sitemap. Set `PUBLIC_STAGING=false` only for an approved production release.
+Email, SMTP, Turnstile and the contact inbox are not part of this deploy. The contact form remains on the page and posts to `/api/submit.php`.
