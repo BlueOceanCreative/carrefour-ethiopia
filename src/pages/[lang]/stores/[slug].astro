@@ -30,7 +30,7 @@ const directions =
     ? `https://www.google.com/maps/dir/?api=1&destination=${store.latitude},${store.longitude}`
     : null;
 const title = `${text(store.name, lang)} | ${t.meta.siteName}`;
-const description = `${text(store.name, lang)}, ${text(store.city, lang)}. ${t.storesSection.hoursUnknown}`;
+const description = `${text(store.name, lang)} — ${store.address ? text(store.address, lang) : text(store.city, lang)}.`;
 ---
 
 <PageLayout lang={lang} title={title} description={description} path={localePath(lang, `/stores/${store.slug}/`)}>
