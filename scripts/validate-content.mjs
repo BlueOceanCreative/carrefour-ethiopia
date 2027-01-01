@@ -1,3 +1,6 @@
+import { existsSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   activeOffers,
   isOfferActive,
@@ -10,6 +13,9 @@ import {
   publishedStores,
   zonedDate,
 } from "../src/data/load.mjs";
+
+const root = dirname(fileURLToPath(import.meta.url));
+const photosDir = join(root, "..", "src", "assets", "photos");
 
 loadStores();
 loadCategories();
@@ -28,14 +34,30 @@ if (isOfferActive({ published: false, validFrom: "2026-12-01", validTo: "2026-12
   throw new Error("Unpublished offers must stay hidden");
 }
 
-const held = ["piazza-arada-mall", "millennium-hall-bole", "mohammedia-village-sarbet"];
+const expectedBranches = [
+  "nani-stadium",
+  "loli-bisrate-gabriel",
+  "rukiya-gurd-shola",
+  "rihab-girum-hospital",
+  "sara-mekanisa-abo",
+  "amoudi-torhailoch",
+  "fetum-kality",
+  "lideta",
+  "summit-pharmacure",
+  "adwa-museum-piazza",
+  "yeka-abado",
+  "4-kilo-shopping-center",
+  "lafto-shopping-center-2",
+];
 const records = loadStores();
-for (const id of held) {
+for (const id of expectedBranches) {
   const store = records.find((item) => item.id === id);
   if (!store) throw new Error(`${id} must stay in the source records`);
-  if (!store.published || store.status !== "coming_soon") throw new Error(`${id} must stay listed as coming soon`);
-  if (store.address || store.phone || store.latitude !== null || store.longitude !== null) {
-    throw new Error(`${id} must not gain an invented address, phone or pin`);
+  if (!store.published) throw new Error(`${id} must stay published`);
+  for (const image of store.images) {
+    if (!existsSync(join(photosDir, image))) {
+      throw new Error(`${id} references missing photo ${image}`);
+    }
   }
 }
 if (publishedStores().some((store) => store.status === "open" && !store.verified)) {

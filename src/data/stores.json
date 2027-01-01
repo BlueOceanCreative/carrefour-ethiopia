@@ -1,8 +1,11 @@
 [
   {
-    "id": "piazza-arada-mall",
-    "slug": "piazza-arada-mall",
-    "name": { "en": "Carrefour Arada Mall, Piazza", "am": "ካርፉር አራዳ ሞል፣ ፒያሳ" },
+    "id": "nani-stadium",
+    "slug": "nani-stadium",
+    "name": {
+      "en": "Carrefour Nani Branch, Stadium",
+      "am": "ካርፉር ናኒ ቅርንጫፍ፣ ስታዲየም"
+    },
     "city": { "en": "Addis Ababa", "am": "አዲስ አበባ" },
     "citySlug": "addis-ababa",
     "status": "coming_soon",
@@ -18,9 +21,12 @@
     "images": []
   },
   {
-    "id": "millennium-hall-bole",
-    "slug": "millennium-hall-bole",
-    "name": { "en": "Carrefour Millennium Hall, Bole", "am": "ካርፉር ሚሊኒየም አዳራሽ፣ ቦሌ" },
+    "id": "loli-bisrate-gabriel",
+    "slug": "loli-bisrate-gabriel",
+    "name": {
+      "en": "Carrefour Loli Branch, Bisrate Gabriel",
+      "am": "ካርፉር ሎሊ ቅርንጫፍ፣ ብስራተ ገብርኤል"
+    },
     "city": { "en": "Addis Ababa", "am": "አዲስ አበባ" },
     "citySlug": "addis-ababa",
     "status": "coming_soon",
@@ -36,9 +42,222 @@
     "images": []
   },
   {
-    "id": "mohammedia-village-sarbet",
-    "slug": "mohammedia-village-sarbet",
-    "name": { "en": "Carrefour Mohammedia Village, Sarbet", "am": "ካርፉር መሐመዲያ ቪሌጅ፣ ሳርቤት" },
+    "id": "rukiya-gurd-shola",
+    "slug": "rukiya-gurd-shola",
+    "name": {
+      "en": "Carrefour Rukiya Branch, Gurd Shola",
+      "am": "ካርፉር ሩቂያ ቅርንጫፍ፣ ጉርድ ሾላ"
+    },
+    "city": { "en": "Addis Ababa", "am": "አዲስ አበባ" },
+    "citySlug": "addis-ababa",
+    "status": "coming_soon",
+    "verified": false,
+    "published": true,
+    "address": null,
+    "phone": null,
+    "latitude": null,
+    "longitude": null,
+    "openingDate": null,
+    "openingHours": null,
+    "services": [],
+    "images": []
+  },
+  {
+    "id": "rihab-girum-hospital",
+    "slug": "rihab-girum-hospital",
+    "name": {
+      "en": "Carrefour Rihab Branch, Girum Hospital",
+      "am": "ካርፉር ሪሃብ ቅርንጫፍ፣ ገሩም ሆስፒታል"
+    },
+    "city": { "en": "Addis Ababa", "am": "አዲስ አበባ" },
+    "citySlug": "addis-ababa",
+    "status": "coming_soon",
+    "verified": false,
+    "published": true,
+    "address": null,
+    "phone": null,
+    "latitude": null,
+    "longitude": null,
+    "openingDate": null,
+    "openingHours": null,
+    "services": [],
+    "images": []
+  },
+  {
+    "id": "sara-mekanisa-abo",
+    "slug": "sara-mekanisa-abo",
+    "name": {
+      "en": "Carrefour Sara Branch, Mekanisa Abo",
+      "am": "ካርፉር ሳራ ቅርንጫፍ፣ መካኒሳ አቦ"
+    },
+    "city": { "en": "Addis Ababa", "am": "አዲስ አበባ" },
+    "citySlug": "addis-ababa",
+    "status": "coming_soon",
+    "verified": false,
+    "published": true,
+    "address": null,
+    "phone": null,
+    "latitude": null,
+    "longitude": null,
+    "openingDate": null,
+    "openingHours": null,
+    "services": [],
+    "images": []
+  },
+  {
+    "id": "amoudi-torhailoch",
+    "slug": "amoudi-torhailoch",
+    "name": {
+      "en": "Carrefour Amoudi Branch, Torhailoch",
+      "am": "ካርፉር አሙዲ ቅርንጫፍ፣ ጦር ኃይሎች"
+    },
+    "city": { "en": "Addis Ababa", "am": "አዲስ አበባ" },
+    "citySlug": "addis-ababa",
+    "status": "coming_soon",
+    "verified": false,
+    "published": true,
+    "address": null,
+    "phone": null,
+    "latitude": null,
+    "longitude": null,
+    "openingDate": null,
+    "openingHours": null,
+    "services": [],
+    "images": ["store-amoudi-torhailoch.jpg"]
+  },
+  {
+    "id": "fetum-kality",
+    "slug": "fetum-kality",
+    "name": {
+      "en": "Carrefour Fetum Branch, Kality",
+      "am": "ካርፉር ፈጡም ቅርንጫፍ፣ ቃሊቲ"
+    },
+    "city": { "en": "Addis Ababa", "am": "አዲስ አበባ" },
+    "citySlug": "addis-ababa",
+    "status": "coming_soon",
+    "verified": false,
+    "published": true,
+    "address": null,
+    "phone": null,
+    "latitude": null,
+    "longitude": null,
+    "openingDate": null,
+    "openingHours": null,
+    "services": [],
+    "images": []
+  },
+  {
+    "id": "lideta",
+    "slug": "lideta",
+    "name": {
+      "en": "Carrefour Lideta Branch",
+      "am": "ካርፉር ልደታ ቅርንጫፍ"
+    },
+    "city": { "en": "Addis Ababa", "am": "አዲስ አበባ" },
+    "citySlug": "addis-ababa",
+    "status": "coming_soon",
+    "verified": false,
+    "published": true,
+    "address": null,
+    "phone": null,
+    "latitude": null,
+    "longitude": null,
+    "openingDate": null,
+    "openingHours": null,
+    "services": [],
+    "images": []
+  },
+  {
+    "id": "summit-pharmacure",
+    "slug": "summit-pharmacure",
+    "name": {
+      "en": "Carrefour Summit Branch, Summit Pharmacure",
+      "am": "ካርፉር ሰሚት ቅርንጫፍ፣ ሰሚት ፋርማኪዩር"
+    },
+    "city": { "en": "Addis Ababa", "am": "አዲስ አበባ" },
+    "citySlug": "addis-ababa",
+    "status": "coming_soon",
+    "verified": false,
+    "published": true,
+    "address": null,
+    "phone": null,
+    "latitude": null,
+    "longitude": null,
+    "openingDate": null,
+    "openingHours": null,
+    "services": [],
+    "images": []
+  },
+  {
+    "id": "adwa-museum-piazza",
+    "slug": "adwa-museum-piazza",
+    "name": {
+      "en": "Carrefour Adwa Museum Branch, Piazza",
+      "am": "ካርፉር አድዋ ሙዚየም ቅርንጫፍ፣ ፒያሳ"
+    },
+    "city": { "en": "Addis Ababa", "am": "አዲስ አበባ" },
+    "citySlug": "addis-ababa",
+    "status": "coming_soon",
+    "verified": false,
+    "published": true,
+    "address": null,
+    "phone": null,
+    "latitude": null,
+    "longitude": null,
+    "openingDate": null,
+    "openingHours": null,
+    "services": [],
+    "images": []
+  },
+  {
+    "id": "yeka-abado",
+    "slug": "yeka-abado",
+    "name": {
+      "en": "Carrefour Yeka Abado Branch",
+      "am": "ካርፉር የካ-አባዶ ቅርንጫፍ"
+    },
+    "city": { "en": "Addis Ababa", "am": "አዲስ አበባ" },
+    "citySlug": "addis-ababa",
+    "status": "coming_soon",
+    "verified": false,
+    "published": true,
+    "address": null,
+    "phone": null,
+    "latitude": null,
+    "longitude": null,
+    "openingDate": null,
+    "openingHours": null,
+    "services": [],
+    "images": []
+  },
+  {
+    "id": "4-kilo-shopping-center",
+    "slug": "4-kilo-shopping-center",
+    "name": {
+      "en": "Carrefour 4 Kilo Branch, Shopping Center",
+      "am": "ካርፉር 4 ኪሎ ቅርንጫፍ፣ የገበያ ማዕከል"
+    },
+    "city": { "en": "Addis Ababa", "am": "አዲስ አበባ" },
+    "citySlug": "addis-ababa",
+    "status": "coming_soon",
+    "verified": false,
+    "published": true,
+    "address": null,
+    "phone": null,
+    "latitude": null,
+    "longitude": null,
+    "openingDate": null,
+    "openingHours": null,
+    "services": [],
+    "images": []
+  },
+  {
+    "id": "lafto-shopping-center-2",
+    "slug": "lafto-shopping-center-2",
+    "name": {
+      "en": "Carrefour Lafto Branch, Shopping Center No. 2",
+      "am": "ካርፉር ላፍቶ ቅርንጫፍ፣ ቁ.2 የገበያ ማዕከል"
+    },
     "city": { "en": "Addis Ababa", "am": "አዲስ አበባ" },
     "citySlug": "addis-ababa",
     "status": "coming_soon",

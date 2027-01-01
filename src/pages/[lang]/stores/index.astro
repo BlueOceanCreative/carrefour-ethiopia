@@ -1,10 +1,12 @@
 ---
+import { getImage } from "astro:assets";
 import Breadcrumbs from "@/components/shared/Breadcrumbs.astro";
 import { StoreFinder } from "@/components/stores/StoreFinder";
 import StoresComingSoon from "@/components/stores/StoresComingSoon.astro";
 import PageLayout from "@/layouts/PageLayout.astro";
 import { publishedStores } from "@/lib/content";
 import { getDict, isLocale, localePath } from "@/lib/i18n";
+import { getStorePhoto } from "@/lib/store-images";
 
 export function getStaticPaths() {
   return [{ params: { lang: "en" } }, { params: { lang: "am" } }];
@@ -14,6 +16,15 @@ const lang = Astro.params.lang;
 if (!isLocale(lang)) throw new Error("Unsupported locale");
 const t = getDict(lang);
 const stores = publishedStores();
+const storeImages: Record<string, string> = {};
+for (const store of stores) {
+  const first = store.images[0];
+  const photo = first ? getStorePhoto(first) : undefined;
+  if (photo) {
+    const optimized = await getImage({ src: photo, width: 640, format: "webp" });
+    storeImages[store.id] = optimized.src;
+  }
+}
 ---
 
 <PageLayout lang={lang} title={`${t.meta.storesTitle} | ${t.meta.siteName}`} description={t.meta.storesDescription} path={localePath(lang, "/stores/")}>
@@ -34,6 +45,7 @@ const stores = publishedStores();
         <StoreFinder
           client:visible
           stores={stores}
+          storeImages={storeImages}
           lang={lang}
           initialCity="all"
           copy={{

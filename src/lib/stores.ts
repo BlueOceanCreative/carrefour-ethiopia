@@ -30,7 +30,14 @@ export function filterStores(
     if (citySlug !== "all" && store.citySlug !== citySlug) return false;
     if (status !== "all" && store.status !== status) return false;
     if (!needle) return true;
-    const haystack = [store.name.en, store.name.am, store.city.en, store.city.am]
+    const haystack = [
+      store.name.en,
+      store.name.am,
+      store.city.en,
+      store.city.am,
+      store.address?.en ?? "",
+      store.address?.am ?? "",
+    ]
       .join(" ")
       .toLowerCase();
     return haystack.includes(needle);

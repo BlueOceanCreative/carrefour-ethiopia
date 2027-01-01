@@ -58,8 +58,14 @@
     {
       "file": "src/assets/photos/reference-exterior.jpg",
       "source": "carrefour-gate.jfif",
-      "use": "About page store-format reference. Caption states it is not an Ethiopian branch.",
+      "use": "Kept as international reference.",
       "status": "International reference"
+    },
+    {
+      "file": "src/assets/photos/store-amoudi-torhailoch.jpg",
+      "source": "Supplied Torhailoch branch exterior photo",
+      "use": "Carrefour Amoudi Branch, Torhailoch store page, store finder, homepage and about page.",
+      "status": "Ethiopia branch photograph"
     }
   ]
 }

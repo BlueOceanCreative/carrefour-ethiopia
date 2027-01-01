@@ -1,8 +1,10 @@
 ---
+import { Picture } from "astro:assets";
 import Breadcrumbs from "@/components/shared/Breadcrumbs.astro";
 import PageLayout from "@/layouts/PageLayout.astro";
 import { publishedStores } from "@/lib/content";
 import { getDict, isLocale, localePath, text, type Locale } from "@/lib/i18n";
+import { getStorePhotos } from "@/lib/store-images";
 import { cityViews } from "@/lib/stores";
 
 export function getStaticPaths() {
@@ -20,6 +22,7 @@ if (!isLocale(lang)) throw new Error("Unsupported locale");
 const store = publishedStores().find((item) => item.slug === Astro.params.slug);
 if (!store) throw new Error("Missing store");
 const t = getDict(lang);
+const photos = getStorePhotos(store.images);
 const nearby = publishedStores().filter((item) => item.id !== store.id && item.citySlug === store.citySlug);
 const view = cityViews[store.citySlug] ?? cityViews["addis-ababa"];
 const directions =
@@ -34,10 +37,44 @@ const description = `${text(store.name, lang)}, ${text(store.city, lang)}. ${t.s
   <section class="site-container pb-16 pt-10">
     <Breadcrumbs lang={lang} items={[{ label: t.nav.stores, href: localePath(lang, "/stores/") }, { label: text(store.name, lang) }]} />
     <div class="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
-      <div class="border border-brand-border bg-brand-surface p-8">
-        <p class="text-sm font-medium text-brand-muted">{t.storeDetail.gallery}</p>
-        <p class="mt-3 text-lg">{t.storeDetail.galleryPending}</p>
-      </div>
+      {photos.length > 0 ? (
+        <div class="space-y-4">
+          <figure class="overflow-hidden border border-brand-border bg-brand-surface">
+            <Picture
+              src={photos[0]}
+              formats={["avif", "webp"]}
+              widths={[640, 960, 1280]}
+              sizes="(min-width: 1024px) 52vw, 100vw"
+              alt={text(store.name, lang)}
+              class="aspect-[4/3] w-full object-cover object-center"
+            />
+            <figcaption class="px-4 py-3 text-sm text-brand-muted">
+              {text(store.name, lang)} · {text(store.city, lang)}
+            </figcaption>
+          </figure>
+          {photos.length > 1 ? (
+            <div class="grid grid-cols-2 gap-4">
+              {photos.slice(1).map((photo, index) => (
+                <figure class="overflow-hidden border border-brand-border bg-brand-surface">
+                  <Picture
+                    src={photo}
+                    formats={["avif", "webp"]}
+                    widths={[480, 720]}
+                    sizes="(min-width: 1024px) 25vw, 50vw"
+                    alt={`${text(store.name, lang)} (${index + 2})`}
+                    class="aspect-[4/3] w-full object-cover object-center"
+                  />
+                </figure>
+              ))}
+            </div>
+          ) : null}
+        </div>
+      ) : (
+        <div class="border border-brand-border bg-brand-surface p-8">
+          <p class="text-sm font-medium text-brand-muted">{t.storeDetail.gallery}</p>
+          <p class="mt-3 text-lg">{t.storeDetail.galleryPending}</p>
+        </div>
+      )}
       <div>
         <h1 class="page-heading">{text(store.name, lang)}</h1>
         <p class="mt-3 text-lg text-brand-body">{text(store.city, lang)} · {t.status[store.status]}</p>

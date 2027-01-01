@@ -7,6 +7,7 @@ import StoresComingSoon from "@/components/stores/StoresComingSoon.astro";
 import RangeMark from "@/components/shared/RangeMark.astro";
 import { loadCategories, publishedNews, publishedStores, zonedDate } from "@/lib/content";
 import { getDict, localePath, text, type Locale } from "@/lib/i18n";
+import { getStorePhoto } from "@/lib/store-images";
 import interior from "@/assets/photos/reference-interior.jpg";
 import signing from "@/assets/photos/signing-exchange.jpg";
 import speakers from "@/assets/photos/partnership-speakers.jpg";
@@ -19,7 +20,10 @@ interface Props {
 
 const { lang, variant = "lifestyle", banner } = Astro.props;
 const t = getDict(lang);
-const stores = publishedStores().slice(0, 3);
+const allStores = publishedStores();
+const featuredStore = allStores.find((store) => store.images.length > 0 && getStorePhoto(store.images[0]));
+const featuredPhoto = featuredStore ? getStorePhoto(featuredStore.images[0]) : undefined;
+const stores = allStores.filter((store) => store.id !== featuredStore?.id).slice(0, 3);
 const articles = publishedNews().slice(0, 3);
 const showOpening = zonedDate() <= "2026-12-31";
 const categories = loadCategories();
@@ -153,7 +157,7 @@ const slides = await Promise.all(
   </div>
 </section>
 
-{stores.length === 0 ? (
+{allStores.length === 0 ? (
   <StoresComingSoon lang={lang} />
 ) : (
   <section class="section-spacing">
@@ -166,7 +170,35 @@ const slides = await Promise.all(
         </div>
         <a class="btn btn-outline" href={localePath(lang, "/stores/")}>{t.storesSection.viewAll}</a>
       </div>
-      <ul class="mt-10 grid gap-4 lg:grid-cols-3">
+      {featuredStore && featuredPhoto ? (
+        <a
+          href={localePath(lang, `/stores/${featuredStore.slug}/`)}
+          class="hover-card mt-10 grid overflow-hidden border border-brand-border bg-white lg:grid-cols-[1.15fr_1fr]"
+        >
+          <div class="overflow-hidden bg-brand-surface">
+            <Picture
+              src={featuredPhoto}
+              formats={["avif", "webp"]}
+              widths={[640, 960]}
+              sizes="(min-width: 1024px) 52vw, 100vw"
+              alt={text(featuredStore.name, lang)}
+              class="aspect-[16/10] h-full w-full object-cover object-center"
+            />
+          </div>
+          <div class="flex flex-col justify-center p-6 lg:p-10">
+            <span class="text-xs font-semibold uppercase tracking-wide text-brand-blue">{t.status[featuredStore.status]}</span>
+            <h3 class="mt-3 text-2xl font-semibold lg:text-3xl">{text(featuredStore.name, lang)}</h3>
+            <p class="mt-2 text-brand-body">{text(featuredStore.city, lang)}</p>
+            {featuredStore.address ? (
+              <p class="mt-4 text-sm text-brand-muted">{text(featuredStore.address, lang)}</p>
+            ) : (
+              <p class="mt-4 text-sm text-brand-muted">{t.storesSection.hoursUnknown}</p>
+            )}
+            <span class="mt-6 text-sm font-semibold text-brand-blue">{t.storesPage.details}</span>
+          </div>
+        </a>
+      ) : null}
+      <ul class={`${featuredStore && featuredPhoto ? "mt-4" : "mt-10"} grid gap-4 lg:grid-cols-3`}>
         {stores.map((store) => (
           <li>
             <a href={localePath(lang, `/stores/${store.slug}/`)} class="hover-card flex h-full flex-col border border-brand-border bg-white p-6">

@@ -34,12 +34,13 @@ type Copy = {
 
 type Props = {
   stores: StoreRecord[];
+  storeImages?: Record<string, string>;
   lang: Locale;
   copy: Copy;
   initialCity?: string;
 };
 
-export function StoreFinder({ stores, lang, copy, initialCity = "all" }: Props) {
+export function StoreFinder({ stores, storeImages = {}, lang, copy, initialCity = "all" }: Props) {
   const [query, setQuery] = useState("");
   const [city, setCity] = useState(initialCity);
   const [status, setStatus] = useState("all");
@@ -140,7 +141,7 @@ export function StoreFinder({ stores, lang, copy, initialCity = "all" }: Props) 
             <ul className="flex flex-col gap-3">
               {ordered.map((store) => (
                 <li key={store.id}>
-                  <StoreRow store={store} lang={lang} copy={copy} />
+                  <StoreRow store={store} image={storeImages[store.id]} lang={lang} copy={copy} />
                 </li>
               ))}
             </ul>
@@ -154,42 +155,56 @@ export function StoreFinder({ stores, lang, copy, initialCity = "all" }: Props) 
   );
 }
 
-function StoreRow({ store, lang, copy }: { store: StoreRecord; lang: Locale; copy: Copy }) {
+function StoreRow({ store, image, lang, copy }: { store: StoreRecord; image?: string; lang: Locale; copy: Copy }) {
   const href = `/${lang}/stores/${store.slug}/`;
   const directions =
     store.latitude !== null && store.longitude !== null
       ? `https://www.google.com/maps/dir/?api=1&destination=${store.latitude},${store.longitude}`
       : null;
   return (
-    <article className="hover-card border border-brand-border bg-white p-5">
-      <p className="text-xs font-semibold uppercase tracking-wide text-brand-blue">{copy.statusLabels[store.status]}</p>
-      <h2 className="mt-3 text-xl font-semibold">
-        <a href={href} className="hover:text-brand-blue">
-          {text(store.name, lang)}
+    <article className="hover-card overflow-hidden border border-brand-border bg-white">
+      {image ? (
+        <a href={href} className="block overflow-hidden bg-brand-surface">
+          <img
+            src={image}
+            alt={text(store.name, lang)}
+            width={640}
+            height={400}
+            loading="lazy"
+            className="aspect-[16/10] w-full object-cover object-center"
+          />
         </a>
-      </h2>
-      <p className="mt-1 flex items-center gap-1.5 text-sm text-brand-body">
-        <MapPin aria-hidden="true" size={16} />
-        {text(store.city, lang)}
-      </p>
-      <p className="mt-3 text-sm text-brand-muted">
-        {store.address ? text(store.address, lang) : copy.hoursUnknown}
-      </p>
-      <div className="mt-4 flex flex-wrap gap-3">
-        <a className="text-sm font-semibold text-brand-blue" href={href}>
-          {copy.details}
-        </a>
-        {directions ? (
-          <a className="text-sm font-semibold text-brand-blue" href={directions} target="_blank" rel="noreferrer">
-            {copy.directions}
+      ) : null}
+      <div className="p-5">
+        <p className="text-xs font-semibold uppercase tracking-wide text-brand-blue">{copy.statusLabels[store.status]}</p>
+        <h2 className="mt-3 text-xl font-semibold">
+          <a href={href} className="hover:text-brand-blue">
+            {text(store.name, lang)}
           </a>
-        ) : null}
-        {store.phone ? (
-          <a className="inline-flex items-center gap-1 text-sm font-semibold text-brand-blue" href={`tel:${store.phone}`}>
-            <Phone aria-hidden="true" size={14} />
-            {copy.call}
+        </h2>
+        <p className="mt-1 flex items-center gap-1.5 text-sm text-brand-body">
+          <MapPin aria-hidden="true" size={16} />
+          {text(store.city, lang)}
+        </p>
+        <p className="mt-3 text-sm text-brand-muted">
+          {store.address ? text(store.address, lang) : copy.hoursUnknown}
+        </p>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <a className="text-sm font-semibold text-brand-blue" href={href}>
+            {copy.details}
           </a>
-        ) : null}
+          {directions ? (
+            <a className="text-sm font-semibold text-brand-blue" href={directions} target="_blank" rel="noreferrer">
+              {copy.directions}
+            </a>
+          ) : null}
+          {store.phone ? (
+            <a className="inline-flex items-center gap-1 text-sm font-semibold text-brand-blue" href={`tel:${store.phone}`}>
+              <Phone aria-hidden="true" size={14} />
+              {copy.call}
+            </a>
+          ) : null}
+        </div>
       </div>
     </article>
   );
