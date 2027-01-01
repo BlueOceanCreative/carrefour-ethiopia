@@ -147,8 +147,8 @@ export function StoreFinder({ stores, storeImages = {}, lang, copy, initialCity 
             </ul>
           )}
         </div>
-        <div className={showMap ? "block" : "hidden lg:block"}>
-          <StoreMap center={center} stores={ordered} label={copy.mapLabel} note={copy.mapNote} />
+        <div className={showMap ? "block lg:sticky lg:top-6" : "hidden lg:block lg:sticky lg:top-6"}>
+          <StoreMap center={center} stores={ordered} lang={lang} copy={copy} />
         </div>
       </div>
     </div>
@@ -210,18 +210,32 @@ function StoreRow({ store, image, lang, copy }: { store: StoreRecord; image?: st
   );
 }
 
+function createPinIcon(L: typeof import("leaflet")) {
+  return L.divIcon({
+    className: "",
+    html: `<span style="display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:9999px;background:#004E9E;border:3px solid #ffffff;box-shadow:0 2px 8px rgba(0,0,0,0.35);"><span style="width:8px;height:8px;border-radius:9999px;background:#ffffff;"></span></span>`,
+    iconSize: [28, 28],
+    iconAnchor: [14, 14],
+    popupAnchor: [0, -14],
+  });
+}
+
 function StoreMap({
   center,
   stores,
-  label,
-  note,
+  lang,
+  copy,
 }: {
   center: { lat: number; lng: number; zoom: number };
   stores: StoreRecord[];
-  label: string;
-  note: string;
+  lang: Locale;
+  copy: Copy;
 }) {
   const [node, setNode] = useState<HTMLDivElement | null>(null);
+  const located = useMemo(
+    () => stores.filter((store) => store.latitude !== null && store.longitude !== null),
+    [stores],
+  );
 
   useEffect(() => {
     if (!node) return;
@@ -237,9 +251,44 @@ function StoreMap({
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
         maxZoom: 19,
       }).addTo(instance);
-      const located = stores.filter((store) => store.latitude !== null && store.longitude !== null);
+      const pinIcon = createPinIcon(L);
+      const coords: [number, number][] = [];
       for (const store of located) {
-        L.marker([store.latitude as number, store.longitude as number]).addTo(instance);
+        const lat = store.latitude as number;
+        const lng = store.longitude as number;
+        coords.push([lat, lng]);
+        const popup = document.createElement("div");
+        popup.style.minWidth = "180px";
+        const title = document.createElement("p");
+        title.style.fontWeight = "600";
+        title.style.margin = "0 0 6px";
+        title.textContent = text(store.name, lang);
+        popup.appendChild(title);
+        const links = document.createElement("div");
+        links.style.display = "flex";
+        links.style.gap = "12px";
+        links.style.fontSize = "13px";
+        const detailsLink = document.createElement("a");
+        detailsLink.href = `/${lang}/stores/${store.slug}/`;
+        detailsLink.style.color = "#004E9E";
+        detailsLink.style.fontWeight = "600";
+        detailsLink.textContent = copy.details;
+        links.appendChild(detailsLink);
+        const dirLink = document.createElement("a");
+        dirLink.href = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
+        dirLink.target = "_blank";
+        dirLink.rel = "noreferrer";
+        dirLink.style.color = "#004E9E";
+        dirLink.style.fontWeight = "600";
+        dirLink.textContent = copy.directions;
+        links.appendChild(dirLink);
+        popup.appendChild(links);
+        L.marker([lat, lng], { icon: pinIcon }).bindPopup(popup).addTo(instance);
+      }
+      if (coords.length === 1) {
+        instance.setView(coords[0], 15);
+      } else if (coords.length > 1) {
+        instance.fitBounds(coords, { padding: [36, 36], maxZoom: 14 });
       }
       map = instance;
     })();
@@ -247,12 +296,12 @@ function StoreMap({
       cancelled = true;
       map?.remove();
     };
-  }, [node, center.lat, center.lng, center.zoom, stores]);
+  }, [node, center.lat, center.lng, center.zoom, located, lang, copy.details, copy.directions]);
 
   return (
     <div>
-      <div ref={setNode} role="region" aria-label={label} className="h-[420px] w-full bg-brand-surface lg:h-[640px]" />
-      <p className="mt-3 text-sm text-brand-muted">{note}</p>
+      <div ref={setNode} role="region" aria-label={copy.mapLabel} className="h-[420px] w-full border border-brand-border bg-brand-surface lg:h-[640px]" />
+      {located.length === 0 ? <p className="mt-3 text-sm text-brand-muted">{copy.mapNote}</p> : null}
     </div>
   );
 }

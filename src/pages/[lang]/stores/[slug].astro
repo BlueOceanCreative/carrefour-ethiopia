@@ -110,8 +110,18 @@ const description = `${text(store.name, lang)}, ${text(store.city, lang)}. ${t.s
       </div>
     </div>
     <div class="mt-12">
-      <div id="store-context-map" class="h-[360px] bg-brand-surface" data-lat={view.lat} data-lng={view.lng} data-zoom={view.zoom}></div>
-      <p class="mt-3 text-sm text-brand-muted">{t.storeDetail.mapNote}</p>
+      <div
+        id="store-context-map"
+        class="h-[360px] border border-brand-border bg-brand-surface"
+        data-lat={store.latitude ?? view.lat}
+        data-lng={store.longitude ?? view.lng}
+        data-zoom={store.latitude !== null && store.longitude !== null ? 15 : view.zoom}
+        data-pinned={store.latitude !== null && store.longitude !== null ? "true" : "false"}
+        data-name={text(store.name, lang)}
+      ></div>
+      {store.latitude === null || store.longitude === null ? (
+        <p class="mt-3 text-sm text-brand-muted">{t.storeDetail.mapNote}</p>
+      ) : null}
     </div>
     {nearby.length ? (
       <div class="mt-12">
@@ -132,14 +142,34 @@ const description = `${text(store.name, lang)}, ${text(store.city, lang)}. ${t.s
     const lat = Number(node.dataset.lat);
     const lng = Number(node.dataset.lng);
     const zoom = Number(node.dataset.zoom);
+    const pinned = node.dataset.pinned === "true";
+    const name = node.dataset.name ?? "";
     const run = async () => {
       const leaflet = await import("leaflet");
       await import("leaflet/dist/leaflet.css");
-      const map = leaflet.default.map(node, { scrollWheelZoom: false }).setView([lat, lng], zoom);
-      leaflet.default.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      const L = leaflet.default;
+      const map = L.map(node, { scrollWheelZoom: false }).setView([lat, lng], zoom);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         attribution: '&copy; OpenStreetMap',
         maxZoom: 19,
       }).addTo(map);
+      if (pinned) {
+        const icon = L.divIcon({
+          className: "",
+          html: `<span style="display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:9999px;background:#004E9E;border:3px solid #ffffff;box-shadow:0 2px 8px rgba(0,0,0,0.35);"><span style="width:8px;height:8px;border-radius:9999px;background:#ffffff;"></span></span>`,
+          iconSize: [28, 28],
+          iconAnchor: [14, 14],
+          popupAnchor: [0, -14],
+        });
+        const marker = L.marker([lat, lng], { icon }).addTo(map);
+        if (name) {
+          const popup = document.createElement("p");
+          popup.style.fontWeight = "600";
+          popup.style.margin = "0";
+          popup.textContent = name;
+          marker.bindPopup(popup).openPopup();
+        }
+      }
     };
     if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver((entries) => {
