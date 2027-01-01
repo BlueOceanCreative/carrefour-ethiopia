@@ -41,7 +41,15 @@ const slides = await Promise.all(
     { image: signing, caption: t.hero.signingCaption, copy: t.hero.slides[1], objectPosition: "50% 50%" },
     { image: interior, caption: t.hero.retailCaption, copy: t.hero.slides[2], objectPosition: "50% 50%" },
   ].map(async (slide) => {
-    const optimized = await getImage({ src: slide.image, width: 960, format: "webp" });
+    const optimized = await getImage({
+      src: slide.image,
+      width: 960,
+      height: 600,
+      fit: "cover",
+      position: "center",
+      format: "webp",
+      quality: 78,
+    });
     return {
       eyebrow: slide.copy.eyebrow,
       title: slide.copy.title,
@@ -85,7 +93,7 @@ const slides = await Promise.all(
   </section>
 ) : (
   <HeroCarousel
-    client:visible
+    client:load
     slides={slides}
     carouselLabel={t.a11y.carousel}
     dotLabel={t.a11y.goToSlide}

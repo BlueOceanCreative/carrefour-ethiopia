@@ -94,15 +94,16 @@ export function HeroCarousel({ slides, carouselLabel, dotLabel }: Props) {
                     </div>
                   </div>
                 </div>
-                <figure className="relative order-1 h-52 overflow-hidden lg:order-2 lg:h-64 xl:h-72">
+                <figure className="relative order-1 h-52 overflow-hidden bg-brand-surface lg:order-2 lg:h-64 xl:h-72">
                   <img
                     src={slide.image}
                     alt={slide.alt}
                     width={960}
-                    height={640}
+                    height={600}
                     style={slide.imagePosition ? { objectPosition: slide.imagePosition } : undefined}
                     className="absolute inset-0 h-full w-full object-cover"
-                    loading={slideIndex === 0 ? "eager" : "lazy"}
+                    loading="eager"
+                    decoding={slideIndex === 0 ? "sync" : "async"}
                     fetchPriority={slideIndex === 0 ? "high" : "auto"}
                   />
                   <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-5 py-4 text-sm text-white">
