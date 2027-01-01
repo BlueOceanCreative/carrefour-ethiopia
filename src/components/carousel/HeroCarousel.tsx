@@ -78,9 +78,9 @@ export function HeroCarousel({ slides, carouselLabel, dotLabel }: Props) {
           const Title = slideIndex === index ? "h1" : "p";
           return (
             <div className="min-w-0 flex-[0_0_100%]" key={slide.title} role="group" aria-roledescription="slide" aria-label={`${slideIndex + 1} / ${slides.length}`} aria-hidden={slideIndex !== index}>
-              <article className="grid grid-rows-[13rem_auto] lg:grid-cols-[1.25fr_0.75fr] lg:grid-rows-1 lg:items-center xl:min-h-[420px]">
+              <article className="grid grid-rows-[16rem_auto] lg:grid-cols-[1.15fr_0.85fr] lg:grid-rows-1 lg:items-center xl:min-h-[460px]">
                 <div className="order-2 flex lg:order-1">
-                  <div className="hero-copy w-full max-w-[760px] py-4 lg:py-16">
+                  <div className="hero-copy w-full max-w-[760px] py-4 lg:py-12">
                     <p className="eyebrow">{slide.eyebrow}</p>
                     <Title className="hero-heading mt-2 max-w-none text-brand-ink lg:mt-4 lg:max-w-[16ch]">{slide.title}</Title>
                     <p className="mt-2 max-w-md text-base text-brand-body lg:mt-5 lg:text-lg">{slide.description}</p>
@@ -94,12 +94,12 @@ export function HeroCarousel({ slides, carouselLabel, dotLabel }: Props) {
                     </div>
                   </div>
                 </div>
-                <figure className="relative order-1 h-52 overflow-hidden bg-brand-surface lg:order-2 lg:h-64 xl:h-72">
+                <figure className="relative order-1 h-64 overflow-hidden bg-brand-surface sm:h-72 lg:order-2 lg:h-[400px] xl:h-[440px]">
                   <img
                     src={slide.image}
                     alt={slide.alt}
                     width={960}
-                    height={600}
+                    height={820}
                     style={slide.imagePosition ? { objectPosition: slide.imagePosition } : undefined}
                     className="absolute inset-0 h-full w-full object-cover"
                     loading="eager"
