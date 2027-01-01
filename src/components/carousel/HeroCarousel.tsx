@@ -6,6 +6,7 @@ export type HeroSlide = {
   title: string;
   description: string;
   image: string;
+  imagePosition?: string;
   alt: string;
   caption: string;
   primaryLabel: string;
@@ -99,6 +100,7 @@ export function HeroCarousel({ slides, carouselLabel, dotLabel }: Props) {
                     alt={slide.alt}
                     width={960}
                     height={640}
+                    style={slide.imagePosition ? { objectPosition: slide.imagePosition } : undefined}
                     className="absolute inset-0 h-full w-full object-cover"
                     loading={slideIndex === 0 ? "eager" : "lazy"}
                     fetchPriority={slideIndex === 0 ? "high" : "auto"}

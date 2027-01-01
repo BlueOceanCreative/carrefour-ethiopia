@@ -10,7 +10,7 @@ import { getDict, localePath, text, type Locale } from "@/lib/i18n";
 import { getStorePhoto } from "@/lib/store-images";
 import interior from "@/assets/photos/reference-interior.jpg";
 import signing from "@/assets/photos/signing-exchange.jpg";
-import speakers from "@/assets/photos/partnership-speakers.jpg";
+import torhailoch from "@/assets/photos/store-amoudi-torhailoch.jpg";
 
 interface Props {
   lang: Locale;
@@ -37,9 +37,9 @@ const quickHrefs = {
 
 const slides = await Promise.all(
   [
-    { image: interior, caption: t.hero.retailCaption, copy: t.hero.slides[0] },
-    { image: signing, caption: t.hero.signingCaption, copy: t.hero.slides[1] },
-    { image: speakers, caption: t.hero.speakersCaption, copy: t.hero.slides[2] },
+    { image: torhailoch, caption: t.hero.branchCaption, copy: t.hero.slides[0], objectPosition: "50% 48%" },
+    { image: signing, caption: t.hero.signingCaption, copy: t.hero.slides[1], objectPosition: "50% 50%" },
+    { image: interior, caption: t.hero.retailCaption, copy: t.hero.slides[2], objectPosition: "50% 50%" },
   ].map(async (slide) => {
     const optimized = await getImage({ src: slide.image, width: 960, format: "webp" });
     return {
@@ -47,6 +47,7 @@ const slides = await Promise.all(
       title: slide.copy.title,
       description: slide.copy.description,
       image: optimized.src,
+      imagePosition: slide.objectPosition,
       alt: slide.caption,
       caption: slide.caption,
       primaryLabel: t.nav.findStore,

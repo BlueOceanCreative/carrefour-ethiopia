@@ -66,6 +66,7 @@ export const am: Dictionary = {
   openingBanner: "የመጀመሪያ መደብሮቻችን ኅዳር 29 ቀን 2019 ዓ.ም. (December 8, 2026) ይከፈታሉ። እዚያ እንገናኝ!",
   language: { en: "EN", am: "አማ" },
   hero: {
+    branchCaption: "ካርፉር አሙዲ ቅርንጫፍ፣ ጦር ኃይሎች።",
     retailCaption: "ትኩስ ምግብ እና የዕለት ተዕለት ፍላጎት።",
     signingCaption: "ከMIDROC Investment Group ጋር ያለን አጋርነት።",
     speakersCaption: "ካርፉር በኢትዮጵያ።",

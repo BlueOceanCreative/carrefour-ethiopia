@@ -67,6 +67,7 @@ export const en = {
     "Our first stores open on 8 December 2026 (Hidar 29, 2019 E.C.). See you there!",
   language: { en: "EN", am: "አማ" },
   hero: {
+    branchCaption: "Carrefour Amoudi Branch, Torhailoch.",
     retailCaption: "Fresh food and everyday essentials.",
     signingCaption: "Our partnership with MIDROC Investment Group.",
     speakersCaption: "Carrefour in Ethiopia.",
